@@ -11,7 +11,7 @@ This public preview is an early bilingual website concept for client review.
 Keep the repository files together, then run this command from the repository root:
 
 ```sh
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Open `http://localhost:8000`. The page loads its images and fonts from `prototype/assets/`.
@@ -33,5 +33,6 @@ This writes `index.html` at the repository root and keeps the asset references u
 - The service, menu, stock, and order interactions are demonstrations. There is no production backend, account system, live supplier data, payment handling, or external order submission.
 - The latest client direction prioritizes the responsive bilingual website and its recipe, resource, and training experience. Native apps and broader kitchen automation are future development.
 - Some dish visuals are generated concept studies, not documentary photos of tested dishes or institutional kitchens. Replace them with approved authentic photography before production.
+- This prototype is marked `noindex,nofollow`; review that setting before a public marketing or SEO launch.
 - Photo and font credits, licences, and generated image provenance are recorded in [`prototype/visual-credits.txt`](prototype/visual-credits.txt) and the licence files under `prototype/assets/`.
 
