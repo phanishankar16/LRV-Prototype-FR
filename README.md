@@ -32,5 +32,6 @@ This writes `index.html` at the repository root and keeps the asset references u
 - Recipes, nutrition, allergens, prices, portions, textures, and operational calculations are illustrative sample data. They are not validated for clinical or production use.
 - The service, menu, stock, and order interactions are demonstrations. There is no production backend, account system, live supplier data, payment handling, or external order submission.
 - The latest client direction prioritizes the responsive bilingual website and its recipe, resource, and training experience. Native apps and broader kitchen automation are future development.
+- Some dish visuals are generated concept studies, not documentary photos of tested dishes or institutional kitchens. Replace them with approved authentic photography before production.
 - Photo and font credits, licences, and generated image provenance are recorded in [`prototype/visual-credits.txt`](prototype/visual-credits.txt) and the licence files under `prototype/assets/`.
 
