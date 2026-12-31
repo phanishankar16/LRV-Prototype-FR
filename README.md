@@ -1,25 +1,36 @@
 # Le Référentiel Végétal prototype
 
-An interactive, bilingual website prototype for the Le Référentiel Végétal client brief.
+## See the demo
 
-## Open the demo
+[Open the live prototype](https://phanishankar16.github.io/LRV-Prototype-FR/)
 
-Open [`index.html`](index.html) in a browser. It works offline when the repository folder stays intact.
+This public preview is an early bilingual website concept for client review.
 
-## Rebuild from source
+## Run locally
 
-Requires Node.js, with no third-party packages:
+Keep the repository files together, then run this command from the repository root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000`. The page loads its images and fonts from `prototype/assets/`.
+
+## Rebuild the page
+
+Requires Node.js and no third-party packages:
 
 ```sh
 node prototype/build.cjs
 ```
 
-The builder writes the self-contained demo to the repository root as `index.html`.
+This writes `index.html` at the repository root and keeps the asset references under `prototype/assets/`.
 
-## Prototype notes
+## Prototype scope
 
-- Content, recipes, nutrition figures, prices and operational examples are illustrative demo data. They are not validated client content or clinical guidance.
-- The interface includes French and English views, sample recipes, the 115-person service scenario, menu planning, training, and draft ordering flows.
-- There is no account system, database, live supplier connection, payment processing, or external order submission.
-- Photo and font credits, licences, and the provenance of generated dish studies are documented in [`prototype/visual-credits.txt`](prototype/visual-credits.txt) and the bundled licence files.
+- The bilingual demo illustrates the homepage, sample recipe discovery, training content, and a 115-person service walkthrough with draft menu and order screens.
+- Recipes, nutrition, allergens, prices, portions, textures, and operational calculations are illustrative sample data. They are not validated for clinical or production use.
+- The service, menu, stock, and order interactions are demonstrations. There is no production backend, account system, live supplier data, payment handling, or external order submission.
+- The latest client direction prioritizes the responsive bilingual website and its recipe, resource, and training experience. Native apps and broader kitchen automation are future development.
+- Photo and font credits, licences, and generated image provenance are recorded in [`prototype/visual-credits.txt`](prototype/visual-credits.txt) and the licence files under `prototype/assets/`.
 
