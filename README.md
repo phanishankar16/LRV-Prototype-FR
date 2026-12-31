@@ -4,7 +4,7 @@ An interactive, bilingual website prototype for the Le Référentiel Végétal c
 
 ## Open the demo
 
-Open [`index.html`](index.html) in a browser. It is self-contained and works offline.
+Open [`index.html`](index.html) in a browser. It works offline when the repository folder stays intact.
 
 ## Rebuild from source
 
@@ -22,3 +22,4 @@ The builder writes the self-contained demo to the repository root as `index.html
 - The interface includes French and English views, sample recipes, the 115-person service scenario, menu planning, training, and draft ordering flows.
 - There is no account system, database, live supplier connection, payment processing, or external order submission.
 - Photo and font credits, licences, and the provenance of generated dish studies are documented in [`prototype/visual-credits.txt`](prototype/visual-credits.txt) and the bundled licence files.
+

@@ -1,0 +1,25 @@
+Le Référentiel Végétal · Prototype asset provenance
+
+Temporary study created for review only. Replace the illustrative artichoke mark and the food studies with approved originals before production.
+
+Reference photography under the free Unsplash licence
+https://unsplash.com/license
+assets/chef.jpg   Jonathan Borba    https://unsplash.com/photos/DbLXK1n27Hc
+assets/veg.jpg    engin akyurt     https://unsplash.com/photos/BM3-VAPeoFg
+
+Fonts from Fontsource, original typefaces Fraunces and DM Sans with the SIL Open Font License. Icons from Lucide. The licences are in assets/ and embedded in the HTML.
+
+The four dish studies were created with the built-in image generation tool and saved as WebP for offline display. They are not photographs of tested recipes. Prompts used for this prototype
+
+assets/lentils.webp
+Create a single ultra-realistic editorial food photograph in a landscape 3:2 frame for the cover of a sophisticated French food journal. Actual food, beautiful yet entirely plausible. Large shallow, pale ivory speckled ceramic coupe plate of seasoned French lentilles vertes with several caramelised, roasted baby carrots cut lengthwise, burnt-orange ridges, lots of roughly torn fresh flat parsley leaves and a few finely cut parsley flecks, tiny fragments of lemon zest, light olive oil glistening. Natural textures of individual cooked Puy green lentils, olive-brown, scattered freely. The long irregularly placed slim tapered orange halves are the hero, extending diagonally, very attractive, slightly charred, some retain tiny green tuft. No sauce, cream or cheese. A generous meal in an unfussy French kitchen. The whole plate fills the photograph, some rim cropped on right, main food centered. Shot from overhead at 70 degrees, natural angled morning sunshine from upper left, using full-frame professional food photography. Warm off-white natural limestone counter, crumpled pale natural linen napkin and part of a silver fork along very left edge, soft side shadows, modern French cookbook. No text, no UI, no collages, no additional bowls, no digital gloss, no staged geometric pattern. Please make it a beautiful authentic warm food image full of detail, edible, textural and bright.
+
+assets/soup.webp
+Editorial food photograph for a Parisian cooking magazine. A warm orange velouté de courge, perfectly smooth creamy soup of roasted pumpkin, finished with a few toasted green pumpkin seeds, parsley, olive oil droplets and a soft swirl of golden olive oil in a cream-colored handmade matte stoneware shallow bowl, sitting on natural pale beige linen with a spoon to one side. Close-up, overhead slightly inclined. The soup fills the image, beautiful composition with rim cropped. Natural light from a window, soft shadows, delightful unfussy professional French kitchen, real food, realistic imperfections, analog texture, no words, no cream, no labels, no graphic design. Landscape 3:2.
+
+assets/apple.webp
+A single editorial food photo close-up of two warm French baked apples pommes au four, wrinkled red golden apple skins, one cored and filled with a little cinnamon and a few caramelised toasted oats, resting in their own golden apple juices in a small ivory ceramic baking dish, on wooden worktop. A simple French school kitchen recipe styled for a cookbook. No dairy. Natural late morning sunlight, soft shadows, a little folded natural cloth partly visible, dramatic tactile detail of the top of the apples, candid professional photography with minor imperfections. The dish fills the view. No people, no text. Landscape 3:2.
+
+assets/mushroom.webp
+Single beautiful naturalistic editorial photograph of a simple French creamy risotto with sautée mushrooms, on a pale sage beige speckled ceramic plate in a seasonal kitchen. Delicious golden-brown sliced meaty champignons and a few parsley leaves dotted on top, simple irregular shaved parmesan, freshly ground pepper. Individual rice grains, natural moisture. Bright window light and soft daylight shadows across a light warm offwhite stone counter, linen folded softly in the corner. Close-up from a 55 degree angle. Cozy authentic French food photography in the style of a fine contemporary culinary journal. The plate fills the frame. No graphics no text. Landscape 3:2.
+

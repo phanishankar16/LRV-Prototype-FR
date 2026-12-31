@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; img-src data:; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Le Référentiel Végétal</title>
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:Fraunces;src:url('prototype/assets/fraunces.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Fraunces;src:url('prototype/assets/fraunces-i.woff2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('prototype/assets/dm-sans.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+:root{--ink:#203f32;--green:#254D3B;--sage:#e8eee2;--muted:#506359;--line:#d8dcd0;--paper:#fcfbf5;--white:#fff;--rust:#a44b30;--serif:Fraunces,Georgia,serif;--olive:#597452;--sans:'DM Sans',Arial,sans-serif}
+.large{font-size:119%}.contrast{--ink:#071b12;--green:#051d10;--muted:#1b241b;--line:#576259;--paper:white;--rust:#7e220b;--olive:#1c4028}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 1rem/1.55 var(--sans);margin:0;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+a{color:inherit;text-underline-offset:4px}a:not(.textlink,.note a){text-decoration:none}
+button{border:none;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:not-allowed;opacity:.6}
+h1,h2,h3,h4{margin:0;font-family:var(--serif);line-height:1.08;font-weight:450;letter-spacing:-.04em}
+h1{font-size:clamp(2.45rem,5.2vw,4.5rem)}
+h2{font-size:clamp(2rem,3vw,2.7rem)}
+h3{font-size:1.6rem;letter-spacing:-.023em}
+em{font-weight:430;color:var(--olive)}
+img{display:block;width:100%;object-fit:cover}
+svg{flex:none;vertical-align:middle}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+#content:focus{outline:0}
+.skip{position:fixed;z-index:5;top:-9em;left:8px;padding:.75em;background:var(--green);color:white}.skip:focus{top:0}
+.wrap{width:min(88%,1250px);margin-inline:auto}
+.btn,.square,.textlink,.language,.head-tools,.topline,.navdesk,.actions,.footline,.footlinks,.footlinks button,.panel-head,.section-line{display:flex;align-items:center}
+.btn,.square,.language{justify-content:center}
+.btn,.textlink{display:inline-flex;gap:.7rem;line-height:1.25;font-weight:600;font-size:.94rem}
+.btn{background:var(--green);color:var(--white);border-radius:40px;min-height:3.24rem;padding:.82rem 1.48rem;border:1.2px solid var(--green);text-decoration:none}
+.btn.secondary{background:transparent;color:var(--green);border-color:var(--green)}
+.btn:hover:not(:disabled){color:white;background:#143526}
+.btn.secondary:hover:not(:disabled){color:var(--ink);background:var(--sage)}
+.textlink{text-decoration:none;min-height:2.6rem}
+.textlink:hover,.footlinks button:hover,.story:hover .story-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.square{border-radius:50%;width:2.72rem;height:2.72rem}
+.language{gap:.35rem;font-weight:600;font-size:.9rem;min-height:2.75rem;padding:0 .35rem}
+.square:hover,.language:hover{background:var(--sage)}
+.top{border-bottom:1px solid var(--line)}
+.topline{height:6.05rem;justify-content:space-between;gap:1rem}
+.wordmark{display:flex;align-items:center;gap:9px;color:var(--green);text-align:left;flex-shrink:0}
+.artichoke{width:3rem;height:auto}
+.wordmark span{font:520 1.41rem/.99 var(--serif);letter-spacing:-.043em}
+.navdesk{gap:clamp(1.5rem,2.8vw,3.2rem);font-weight:520;font-size:.97rem}
+.navdesk a{position:relative;padding:.8rem 0}
+.navdesk a[aria-current]::after,.navdesk a:hover::after{content:'';height:2px;position:absolute;left:0;right:0;bottom:4px;background:var(--rust)}
+.head-tools{gap:.7rem}
+.head-tools .pro{min-height:2.8rem;font-size:.9rem;padding:.68rem 1.18rem;gap:.46rem;margin-left:.5rem}
+.mobile-nav{display:none}
+.hero{display:grid;grid-template-columns:45% 55%;padding-top:clamp(2rem,3.4vw,3.5rem);align-items:stretch}
+.hero-copy{align-self:center;padding:1.2rem 1.5rem 1.2rem 0}
+.kicker,.eyebrow,.tag,.caption small{font-family:var(--sans);font-size:.73rem;font-weight:700;letter-spacing:.145em;text-transform:uppercase;color:var(--rust);line-height:1.45}
+.kicker{display:flex;align-items:center;gap:13px}
+.kicker:before{content:'';display:block;width:2.5rem;height:1.5px;background:var(--rust)}
+.hero h1{margin:1.2rem 0 1.55rem;font-size:clamp(3.6rem,5.95vw,5.28rem);line-height:.986;letter-spacing:-.052em;font-weight:440}
+.hero h1 span{color:var(--rust)}
+.hero p,.lede{font-size:clamp(1.03rem,1.31vw,1.19rem);line-height:1.57;color:var(--muted);max-width:25rem;margin:0}
+.actions{gap:.85rem;flex-wrap:wrap;margin-top:2rem}
+.hero-art{position:relative;overflow:hidden;isolation:isolate;min-height:clamp(445px,37.8vw,548px);border-radius:1.18rem;text-align:left;color:white;width:100%}
+.hero-art img{position:absolute;inset:0;height:100%;object-position:48% 50%;z-index:-1}
+.caption{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:end;justify-content:space-between;padding:5.4rem 2rem 1.8rem;gap:1rem;background:linear-gradient(0deg,#0f180fd1 0%,#1c211453 61%,transparent)}
+.caption small{font-size:.67rem;color:white;display:block;margin-bottom:.46rem;letter-spacing:.16em}
+.caption strong{font:430 clamp(1.3rem,1.87vw,1.72rem)/1.2 var(--serif);letter-spacing:-.03em}
+.caption i{width:2.85rem;height:2.85rem;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid #fffe;align-self:flex-end}
+.hero-art:hover i{color:var(--ink);background:white}
+.features{padding:clamp(2.7rem,4vw,4rem) 0 4.1rem}
+.section-line{gap:1.6rem;margin-bottom:1.6rem}
+.section-line span{height:1px;flex:1;background:var(--line)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.55rem}
+.story{text-align:left;display:flex;flex-direction:column;align-items:stretch}
+.story-img{position:relative;display:block}
+.story img{width:100%;aspect-ratio:1.62;border-radius:.85rem}
+img[data-photo=chef]{object-position:50% 73%}
+.tag{position:absolute;left:1.08rem;top:1.05rem;background:var(--paper);color:var(--green);letter-spacing:.09em;font-size:.64rem;border-radius:2rem;padding:.43rem .8rem}
+.story-title{font:460 clamp(1.42rem,2vw,1.8rem)/1.2 var(--serif);letter-spacing:-.032em;margin:1.1rem 0 .53rem;display:flex;gap:1rem;justify-content:space-between;align-items:baseline}
+.story-title svg{align-self:flex-start;margin-top:.18rem}
+.story small,.note,.panel-note,.menu-stack small{font-size:.91rem;color:var(--muted);line-height:1.55}
+.greenband,.book-promo{display:flex;align-items:center;gap:2rem;justify-content:space-between;background:var(--sage);padding:clamp(1.6rem,4.15vw,4.25rem);border-radius:1.05rem}
+.greenband h2,.book-promo h2{margin:1rem 0}
+.greenband p,.book-promo p{margin:0;max-width:34rem}
+.greenband .btn{flex-shrink:0}
+.book-promo{background:none;justify-content:center;margin:1.3rem 0 2rem;gap:clamp(2rem,6vw,5.5rem)}
+.book-promo .textlink{margin-top:1rem}
+.mini-book{padding:2.3rem 1rem;display:grid;gap:2rem;justify-items:center;text-align:center;width:11.5rem;flex-shrink:0;color:var(--paper);background:var(--ink);box-shadow:5px 5px #b6bea7;font:430 1.3rem/1.1 var(--serif)}
+.mini-book .artichoke{--paper:var(--ink)}
+.bottom{border-top:1px solid var(--line);padding:2.2rem 0}
+.footline{justify-content:space-between;gap:1.4rem;flex-wrap:wrap}
+.footlinks{gap:.5rem 1.6rem;flex-wrap:wrap}
+.footlinks button{gap:.45rem;font-size:.93rem;min-height:2.5rem}
+.bottom p{font-size:.82rem;margin:1.6rem 0 0;color:var(--muted)}
+#panel{background:var(--paper);border-radius:1.2rem;color:var(--ink);border:none;padding:2rem;width:min(92%,485px);max-height:90dvh}
+#panel::backdrop{background:#10271dc2}
+.panel-head{justify-content:space-between;gap:1rem;margin-bottom:1rem}
+.panel-head h2{font-size:1.85rem}
+.panel-head button{flex:none}
+.menu-stack button,.searchbox{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.menu-stack button{padding:1.05rem .2rem;border-top:1px solid var(--line);width:100%;font-weight:560;text-align:left}
+.menu-stack small{display:block;margin-top:.28rem;font-weight:400}
+.menu-stack button:hover{color:var(--rust)}
+.menu-stack .toggle{font-size:.85rem;padding:.25rem .75rem;border-radius:1rem;background:var(--sage)}
+.menu-stack [aria-pressed=true] .toggle{color:white;background:var(--green)}
+#toast:not(:empty){position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:.8rem;padding:1rem 1.3rem;color:white;background:var(--ink);z-index:5}
+.quick-search .searchbox{margin:.6rem 0 1.2rem}
+.searchbox{padding:.36rem .45rem .36rem 1rem;background:var(--white);border:1px solid #a1ada3;border-radius:2rem}
+.searchbox input{flex:1;min-width:0;border:0;background:none;outline:none;font-size:1.05rem;padding:0}
+.searchbox:focus-within{outline:2px solid var(--olive)}
+.searchbox .square{background:var(--green);color:var(--white);flex:none}
+.innerpage{padding:3.5rem 0 5rem}
+.innerpage h1{margin:.85rem 0 1.6rem}
+.innerpage .lede{max-width:43rem}
+.resource-grid,.duo{display:grid;grid-template-columns:1fr 1fr;gap:4rem;margin:2rem 0}
+.resource-grid>img{height:100%;max-height:36rem;border-radius:1rem}
+.resource-grid details{border-top:1px solid var(--line);padding:1.3rem 0}
+.resource-grid summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;list-style:none;cursor:pointer;font:450 1.5rem/1.16 var(--serif);letter-spacing:-.02em}
+.resource-grid details[open] svg:not(a svg){transform:rotate(180deg)}
+.resource-grid .eyebrow{display:block;font-size:.66rem;margin:0 0 .4rem}
+.resource-grid details p{margin-bottom:0}
+.moodpics{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:1.3rem;margin:2rem 0}
+.moodpics img{height:clamp(12rem,19vw,18rem);border-radius:.55rem}
+.mood h2{font-size:2rem;margin:1rem 0}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;font-size:.9rem}
+.swatches span{display:block;border:1px solid var(--line);height:3rem;margin-bottom:.6rem}
+@media(max-width:1150px){
+.wrap{width:91%}.navdesk{gap:1.45rem}.head-tools{gap:.36rem}.hero-copy .btn{padding-inline:1.08rem;font-size:.9rem}.hero-copy{padding-right:2rem}.hero h1{font-size:5.95vw}.actions{gap:.6rem}
+}
+@media(max-width:1000px){
+.navdesk{display:none}.mobile-nav{display:flex}.topline{height:5.2rem}.wordmark span{font-size:1.27rem}.artichoke{width:2.7rem}
+.hero{grid-template-columns:46% 54%}.hero-art{min-height:25rem}.hero h1{font-size:6vw;margin:1rem 0 1.2rem}.hero-copy{padding:0 1rem 0 0}.hero-copy p{max-width:95%;font-size:1rem}
+.hero-copy .btn{font-size:.84rem;min-height:2.9rem;padding:.7rem .85rem;gap:.35rem}.actions{margin-top:1.5rem}.caption{padding:4.5rem 1.4rem 1.4rem}.trio{gap:1.1rem}
+}
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;gap:1.65rem}.hero-copy{padding:0}.hero h1{font-size:clamp(3.08rem,9vw,4.4rem)}.hero h1 br:nth-of-type(1){display:none}.hero h1 br:nth-of-type(1)+*{margin-left:0}
+.hero-copy .btn{padding-inline:1.1rem;font-size:.92rem}.hero-copy p{max-width:32rem}.hero-art{aspect-ratio:1.48;min-height:0}.hero h1 br{display:none}
+.greenband{align-items:start;flex-direction:column}.trio{grid-template-columns:1fr 1fr;gap:2rem 1.1rem}.duo,.resource-grid{grid-template-columns:1fr;gap:1.5rem}.resource-grid>img{height:14rem}
+}
+@media(max-width:600px){
+.wrap{width:calc(100% - 2.5rem)}.topline{height:4.6rem;gap:.2rem}.wordmark{gap:.36rem}.artichoke{width:2.2rem}.wordmark span{font-size:1.14rem}
+.head-tools .pro{display:none}.head-tools{gap:.25rem}.head-tools .square{width:2.2rem}.language{gap:.15rem;font-size:.86rem}
+.hero{padding-top:2rem;gap:1.7rem}.hero h1{font-size:clamp(2.95rem,12.3vw,4rem);line-height:1.025;margin:1rem 0 1.12rem}.hero h1 br,.hero h1 br:nth-of-type(1){display:block}
+.hero-copy p{font-size:1.01rem;line-height:1.53}
+.kicker,.eyebrow{font-size:.67rem}.hero-copy .btn{font-size:.87rem;padding:.7rem .93rem;min-height:2.95rem}
+.hero-art{aspect-ratio:1.14;border-radius:.94rem}.caption strong{font-size:1.3rem;display:block}.caption{padding:4.8rem 1.2rem 1.2rem}.caption i{width:2.4rem;height:2.4rem}
+.features{padding:2.2rem 0 2.8rem}.section-line{margin-bottom:1.2rem}.trio{grid-template-columns:1fr}.story-title{font-size:1.6rem;margin:.85rem 0 .36rem}.book-promo{align-items:start;flex-direction:column;padding:2rem .5rem}.mini-book{display:none}.greenband{padding:1.45rem}.footlinks{gap:.3rem 1.3rem}.footlinks button{font-size:.83rem}
+.innerpage{padding-top:2.3rem}.moodpics{grid-template-columns:1fr 1fr;gap:.55rem}.moodpics img:first-child{grid-column:1/-1}.swatches{grid-template-columns:1fr 1fr}
+#panel{padding:1.3rem}
+}
+@media(max-width:380px){.search-shortcut{display:none}.hero-copy .btn{padding:.68rem .78rem;font-size:.8rem}.hero-copy .btn svg{display:none}.hero-copy h1{font-size:12.3vw}.hero .actions{gap:.45rem}.wordmark span{font-size:1.01rem}}
+@media print{
+@page{size:A4;margin:13mm}
+:root{font-size:12px}body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}.top,.bottom,dialog,.skip,#toast,.no-print{display:none!important}.wrap{width:100%;max-width:none}.innerpage{padding-block:0}
+}
+
+
+/* Recipe catalogue and technical sheet */
+.finder,.allergen-filter,.rp-top,.rp-toolbar,.qtylabel,.qtyshort,.sheet-heading,.rp-meta,.rp-meta span,.rp-notice,.rp-next,.rp-tips h3{display:flex;gap:1rem;align-items:center}
+.finder .searchbox{flex:1}.finder{gap:2rem}.filtergrid,.rp-selects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;margin:1.5rem 0 .8rem}
+.filtergrid label,.rp-selects label,.allergen-filter b{font-size:.91rem;font-weight:600}
+.filtergrid select,.rp-selects select,.qtylabel input{font-size:1rem;margin-top:.36rem;background:var(--white);border:1px solid #b2beb6;min-height:3rem;border-radius:.6rem;width:100%;padding:.5rem .75rem;font-weight:460}
+.allergen-filter{gap:.35rem 1.5rem;flex-wrap:wrap}.allergen-filter label{display:flex;gap:.43rem;align-items:center;cursor:pointer;min-height:2.75rem}.allergen-filter input{margin:0;width:1.15rem;height:1.15rem;accent-color:var(--green)}
+.collection .note{margin:0 0 2.2rem}.collection h2{font-size:2rem}.empty{grid-column:1/-1;padding:2rem;background:var(--sage);border-radius:.9rem}.empty p{margin-bottom:.5rem}
+.rp-top{justify-content:space-between;margin:1.7rem 0 2rem}
+.rp-intro,.rp-columns{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,4.5vw,5rem)}
+.rp-intro{align-items:center}.rp-summary{padding:1rem 0}
+.rp-photo{border-radius:1rem;aspect-ratio:1.04;max-height:39rem}
+.rp-summary h1{font-size:clamp(2.4rem,4.25vw,4.05rem);margin:1.1rem 0;line-height:1.013}
+.rp-desc{font-size:1.09rem;line-height:1.55;color:var(--muted);max-width:31rem}
+.rp-meta{flex-wrap:wrap;gap:.5rem 1.38rem}.rp-meta span{font-size:.94rem;font-weight:560;gap:.43rem}
+.rp-selects{grid-template-columns:.8fr 1.2fr;border-top:1px solid var(--line);padding-top:1.3rem;margin-top:1.36rem}
+.rp-selects label,.filtergrid label{min-width:0}
+.rp-alert{font-size:.95rem;margin:1rem 0 1.5rem}
+.rp-alert strong{display:block;color:var(--rust)}
+.rp-case{margin:.7rem 0 0;display:block;font-size:.83rem;color:var(--muted)}
+.rp-print-label{display:none}
+.rp-notice{padding:1.15rem 1.4rem;background:var(--sage);margin:1.55rem 0;font-size:.91rem;border-radius:.73rem}
+.rp-toolbar{margin:1.25rem 0 2rem;flex-wrap:wrap;padding: .6rem 0 1.75rem;border-bottom:1px solid var(--line)}.rp-toolbar .btn{margin-left:auto}.rp-toolbar p{margin:0;font-size:.93rem}
+.qtylabel{font-weight:600}.qtylabel input{max-width:6rem;margin:0;text-align:center}
+.qtyshort{gap:.45rem}.qtyshort button{border:1px solid var(--line);min-height:2.8rem;min-width:2.8rem;font-weight:500;border-radius:50%}
+.qtyshort button:hover{background:var(--sage)}#quant-error:not(:empty){color:var(--rust);margin:1rem 0}
+.rp-added{margin:1rem 0 2rem;border-left:2px solid var(--rust);padding-left:1.3rem}
+.sheet-heading{justify-content:space-between;flex-wrap:wrap}
+.rp-columns h2{font-size:clamp(1.8rem,2.4vw,2.25rem)}
+.rp-columns table{width:100%;border-collapse:collapse;font-size:.94rem;margin-top:1.3rem;font-variant-numeric:tabular-nums}
+.rp-columns th,.rp-columns td{padding:.77rem .3rem;border-bottom:1px solid var(--line);text-align:right;line-height:1.45}
+.rp-columns th{font-weight:550}.rp-columns thead{color:var(--muted);font-size:.85rem}
+.rp-columns th:first-child{text-align:left;padding-left:0}.rp-columns td:last-child{padding-right:0}
+.rp-step{display:grid;grid-template-columns:2.5rem 1fr;gap:.5rem;border-bottom:1px solid var(--line);padding:1.28rem 0}
+.rp-step span{color:var(--rust);font:500 1.2rem var(--serif)}.rp-step p,.rp-tips p{margin:.4rem 0 0;line-height:1.55}
+.rp-tips{padding:1.65rem;background:var(--sage);border-radius:1rem;margin-top:1.5rem}
+.rp-tips h3{font-size:1.45rem;gap:.65rem}.nutrition{margin-top:2.5rem}
+.rp-next{margin:2rem 0 3rem;border-top:1px solid var(--line);padding-top:1rem;justify-content:end}
+.mobile-routes{display:none}
+@media(max-width:1000px){.mobile-routes{display:flex;align-items:center;justify-content:center;gap:3rem;border-top:1px solid var(--line)}.mobile-routes a{padding:.7rem 0;font-size:.92rem;font-weight:550}.rp-intro{grid-template-columns:.86fr 1.14fr;gap:1.6rem}.rp-selects{gap:.8rem}.rp-photo{height:100%}.rp-columns{gap:2rem}.rp-columns table{font-size:.85rem}}
+@media(max-width:820px){
+.rp-intro,.rp-columns{grid-template-columns:minmax(0,1fr)}.rp-photo{height:clamp(200px,53vw,360px)}.rp-top{margin:1rem 0}.rp-top button{font-size:.85rem}
+.rp-summary{padding:0}.rp-toolbar .btn{margin:0}
+.filtergrid{grid-template-columns:1fr 1fr;gap:1rem}.rp-selects{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+}
+@media(max-width:600px){
+.mobile-routes{justify-content:space-evenly;gap:.25rem}.mobile-routes a{font-size:.87rem}
+.finder{display:block}.clearall{float:right;margin-top:.4rem;font-size:.86rem}.filtergrid{clear:both;gap:.82rem}
+.filtergrid select,.rp-selects select{padding:.35rem;font-size:.92rem}.allergen-filter{gap:.5rem 1rem}.allergen-filter label{font-size:.9rem}
+.rp-toolbar{gap:1rem}.qtylabel input{width:4rem;padding:.35rem}.qtylabel{gap:.5rem}.rp-columns thead{font-size:.76rem}
+.rp-notice{align-items:flex-start;padding:1.1rem;gap:.65rem}.rp-selects{gap:.55rem}.rp-meta{gap:.5rem 1rem}.rp-meta span{font-size:.87rem}
+.rp-columns :is(th,td){font-size:.8rem;padding:.62rem .2rem;overflow-wrap:anywhere}
+}.large .hero p{font-size:1.14rem}.large .hero h1{font-size:clamp(3.3rem,5.9vw,5.35rem)}
+@media(max-width:1130px){.large .navdesk{gap:.8rem}.large .navdesk a{font-size:.85rem}}
+@media(max-width:450px){.large .hero h1{font-size:12vw}.large .search-shortcut{display:none}.large .wordmark span{font-size:.97rem}.large .hero .actions .btn{font-size:.81rem}.large .hero-copy .btn{flex-grow:1}.large .mobile-routes a{font-size:.77rem}.large .hero-art{aspect-ratio:1.01}}
+@media print{
+.rp-print-label{display:block;margin-top:.8rem}
+.rp-intro{display:grid;grid-template-columns:25% 1fr;gap:2rem}
+.rp-photo{height:13rem}.rp-desc,.rp-next{display:none}
+.rp-summary h1{font-size:2.3rem}.rp-summary{padding:0}.rp-added,.rp-alert,.rp-notice{margin:.8rem 0}
+.rp-columns{display:grid;grid-template-columns:1.15fr 1fr;gap:1.75rem}.rp-columns h2{font-size:1.7rem}
+.rp-columns :is(td,th){font-size:.93rem}.rp-columns div{break-inside:avoid}
+.rp-tips{padding:1rem}.rp-step{padding:.85rem 0}.nutrition{margin-top:1.35rem}
+}
+
+.rp-figure{margin:0;position:relative}
+.rp-figure figcaption{position:absolute;bottom:.92rem;left:.92rem;background:var(--paper);padding:.38rem .75rem;font-size:.8rem;border-radius:1rem;max-width:90%}
+@media screen and (min-width:821px) and (max-width:1000px){.rp-figure{height:100%}}
+@media print{.rp-figure figcaption{position:static;font-size:.75rem;line-height:1.2}}
+
+/* Service, printed lunch menu and sample purchases */
+.svc {
+  --svc-wash: color-mix(in srgb, var(--green) 6%, var(--paper));
+  font-variant-numeric: tabular-nums;
+  padding-block: 1.65rem 4.5rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.svc h1 {font-size:clamp(2.5rem,5vw,4.35rem);line-height:1.08;margin:.55rem 0 .7rem;letter-spacing:-.042em}
+.svc h2 {font-size:clamp(1.5rem,2.5vw,2rem);line-height:1.16;letter-spacing:-.023em;margin:0}
+.svc h3 {font-size:1.25rem;margin:0}
+.svc p {margin:0}
+.svc-masthead {display:none}
+.svc-top,.svc-head,.svc-total,.svc-actions,.svc-draft {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+}
+.svc .textlink,.svc-draft .eyebrow {display:inline-flex;align-items:center;gap:.45rem}
+.svc .textlink {min-height:2.75rem;border:0;background:transparent;padding:0;font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.svc .textlink:hover {text-decoration:underline;text-underline-offset:.32rem}
+.svc button:disabled {opacity:.45;cursor:not-allowed}
+.svc-top {border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:2.6rem}
+.svc .svc-desc {font-size:1.16rem;color:var(--muted);margin-bottom:1.65rem}
+.svc-head {margin:1.9rem 0 1rem}
+.svc-head>span,.svc-counts {color:var(--muted)}
+.svc-actions {margin-top:2rem;border-top:1px solid var(--line);padding-top:1.35rem}
+.svc-actions .svc-disclaimer {margin:0;max-width:42rem}
+.svc .svc-disclaimer,.svc .svc-note {font-size:.94rem;color:var(--muted);margin-top:.85rem}
+.svc .svc-disclaimer {font-style:italic;max-width:46rem}
+.svc-plan {display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(2rem,5vw,4.5rem);border-block:1px solid var(--line);padding-block:2rem}
+.svc-plan .svc-head {margin-top:0}
+.svc aside {background:var(--svc-wash);border-radius:1.2rem;padding:clamp(1.25rem,3vw,2rem)}
+.svc-plan aside h2 {font-size:clamp(2rem,3vw,2.75rem);margin:.8rem 0 .45rem}
+.svc-plan aside .btn {margin-top:1.35rem}
+.svc-callout {border-top:1px solid color-mix(in srgb,var(--green) 20%,transparent);margin-top:1.35rem;padding-top:1.1rem}
+.svc-callout p {margin:.3rem 0 .5rem;font-size:.95rem}
+.svc-callout b:last-child {color:var(--rust)}
+.svc-total {font-weight:600;padding:.85rem 0}
+.svc input[type=number] {
+  background:var(--white);color:var(--ink);font:inherit;
+  border:1px solid color-mix(in srgb,var(--green) 32%,var(--white));
+  padding:.5rem .65rem;text-align:right;min-height:2.75rem;
+  border-radius:.48rem;max-width:100%;width:6.3rem;line-height:1.25;
+  appearance:textfield;-moz-appearance:textfield;
+}
+.svc input::-webkit-inner-spin-button,.svc input::-webkit-outer-spin-button {-webkit-appearance:none;margin:0}
+.svc input:focus-visible {outline:2px solid var(--green);outline-offset:2px}
+.svc input:invalid {border-color:var(--rust)}
+.svc-grid {display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:1rem;align-items:center;padding:.65rem 0;border-bottom:1px solid var(--line)}
+.svc-grid>*:not(:first-child) {justify-self:end;text-align:right}
+.svc-grid output {font-weight:600;padding-right:.65rem}
+.svc-grid-label,.svc-stock-heading,.svc table thead {color:var(--muted);font-size:.86rem;font-weight:600;line-height:1.32}
+.svc-warn {display:flex;align-items:center;gap:.5rem;color:var(--rust);font-size:.95rem;font-weight:600;margin-top:1rem}
+.svc-warn svg {flex-shrink:0}
+.svc table {width:100%;border-collapse:collapse;font-size:1rem}
+.svc td,.svc th {padding:.85rem .65rem;border-bottom:1px solid var(--line);text-align:right}
+.svc th {font-weight:600}
+.svc th:first-child {text-align:left;padding-left:0}
+.svc td:last-child,.svc th:last-child {padding-right:0}
+.svc small {display:block;font-size:.86rem;font-weight:400;color:var(--muted)}
+.svc-kitchen {margin-top:2rem;padding-top:1.6rem;border-top:1px solid var(--line);break-inside:avoid}
+.svc-kitchen .svc-head {margin-top:0}
+.svc-kitchen-split {display:grid;grid-template-columns:1fr 1.2fr;align-items:start;gap:clamp(1.25rem,5vw,4rem)}
+.svc-kitchen-split p+p {margin-top:.75rem}
+.svc .svc-kitchen th,.svc .svc-kitchen td {padding-block:.45rem}
+.svc .svc-kitchen thead th {padding-top:0}
+.svc-menu {max-width:58rem}
+.svc-menu .svc-desc {margin-bottom:2rem}
+.svc-menu-list {border-top:1px solid var(--line)}
+.svc-menu-list>div {display:flex;gap:clamp(1.25rem,4vw,2.5rem);align-items:center;border-bottom:1px solid var(--line);padding-block:1.3rem}
+.svc-menu-list h2 {font-size:clamp(1.5rem,3vw,2.25rem);margin-top:.35rem}
+.svc-menu-img {object-fit:cover;width:clamp(7rem,18vw,12rem);aspect-ratio:1.6;border-radius:.65rem;flex-shrink:0}
+.svc-counts {display:flex;align-items:center;gap:.55rem 1.45rem;flex-wrap:wrap;font-size:.96rem}
+.svc-counts span {white-space:nowrap}
+.svc-counts b {color:var(--green);padding-left:.2rem}
+.svc-order .svc-head {padding-top:1.4rem;border-top:1px solid var(--line)}
+.svc-stock {margin-top:1rem}
+.svc-stock-row {display:grid;grid-template-columns:2fr 1fr 1.1fr 1.1fr 1fr .85fr .9fr;align-items:center;gap:.8rem;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.svc-stock-row>*:not(:first-child) {text-align:right;min-width:0}
+.svc-stock-row .svc-row-warning {grid-column:1/-1}
+.svc-row-warning:empty {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.svc-row-warning .svc-warn {margin:0}
+.svc-stock-row b {font-weight:600}
+.svc-draft {margin-top:1.7rem}
+.svc-draft p {margin-top:.5rem}
+.svc-draft h2 small {display:inline;font-family:inherit}
+#svc-order-total {text-align:right}
+@media (max-width:960px) {
+  .svc-plan {grid-template-columns:1.18fr 1fr;gap:1.5rem}
+  .svc-stock-row {grid-template-columns:repeat(3,1fr);gap:1.15rem}
+  .svc-stock-row>b {grid-column:1/-1;font:500 1.35rem var(--serif)}
+  .svc-stock-row b small {font-family:var(--sans, sans-serif);margin-top:.25rem}
+  .svc .svc-stock-row>[data-label] {text-align:left}
+  .svc-stock-row>[data-label]::before {display:block;content:attr(data-label);color:var(--muted);font-size:.85rem;margin-bottom:.35rem}
+  .svc .svc-stock-row>label {grid-row:2}
+  .svc-stock-row input[type=number] {text-align:left;width:9rem}
+  .svc-stock-heading {display:none}
+}
+@media (max-width:760px) {
+  .svc {padding-block:1rem 3rem}
+  .svc-top {margin-bottom:1.8rem}
+  .svc-plan {display:block;padding:1.35rem 0}
+  .svc-plan aside {margin-top:1.6rem}
+  .svc-kitchen-split {grid-template-columns:1fr}
+  .svc .svc-kitchen th {overflow-wrap:anywhere}
+  .svc-plan .btn,.svc-actions .btn {width:100%;justify-content:center}
+  .svc .svc-head {gap:.3rem 1rem}
+  .svc td,.svc th {padding:.75rem .3rem}
+  .svc td {white-space:nowrap}
+  .svc table {font-size:.93rem}
+  .svc thead {font-size:.78rem}
+  .svc-grid {grid-template-columns:1fr 1fr 1fr;gap:.65rem}
+  .svc-menu-img {aspect-ratio:1.1;width:clamp(5.2rem,24vw,8rem)}
+  .svc-menu-list h2 {font-size:1.35rem}
+  .svc-stock-row {gap:.75rem}
+  #svc-order-total {text-align:left}
+}
+@media (max-width:440px) {
+  .svc .svc-top .textlink {font-size:.85rem;gap:.25rem}
+  .svc-top {gap:.4rem}
+  .svc table,.svc table small,.svc table thead {font-size:.8rem}
+  .svc td,.svc th {padding-inline:.14rem}
+  .svc th:first-child {overflow-wrap:anywhere;max-width:6.4rem}
+  .svc-stock-row>[data-label]::before {font-size:.78rem}
+}
+@media print {
+  .svc .svc-hide-print,.svc .svc-stock-row>[data-label]::before {display:none!important}
+  .svc .svc-masthead {display:block;font:500 15pt var(--serif);padding-bottom:3mm;margin-bottom:5mm;border-bottom:1px solid}
+  .svc.wrap {width:100%;max-width:100%;margin:0;padding:0;font-size:10pt}
+  .svc h1 {font-size:24pt;margin:2mm 0}
+  .svc h2,.svc-plan aside h2 {font-size:15pt}
+  .svc .svc-desc,.svc .svc-note,.svc .svc-disclaimer,.svc .svc-counts,.svc .svc-callout p {font-size:9pt;margin-block:2mm}
+  .svc .svc-head {margin:4mm 0 2mm}
+  .svc .svc-plan {display:grid;grid-template-columns:1.2fr 1fr;padding:3mm 0;gap:5mm}
+  .svc .svc-plan aside,.svc .svc-draft {padding:3mm;margin-top:2mm}
+  .svc .svc-plan .svc-head,.svc .svc-plan aside h2,.svc .svc-callout,.svc .svc-total {margin-top:1mm;padding-block:1mm}
+  .svc .svc-grid,.svc td,.svc th {padding-block:1.5mm}
+  .svc input[type=number] {padding:0;border:none;min-height:0;width:100%;background:transparent;text-align:right;max-width:20mm;font-size:10pt}
+  .svc .svc-grid-label,.svc table,.svc table thead,.svc small {font-size:9pt}
+  .svc .svc-stock-row {display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr .8fr 1fr;gap:2mm;font-size:8pt;padding:2mm 0;break-inside:avoid}
+  .svc .svc-stock-row>b,.svc .svc-stock-row b small {grid-column:auto;font:inherit}
+  .svc .svc-stock-row>label {grid-row:auto}
+  .svc .svc-stock-row>[data-label],.svc .svc-stock-row input {text-align:right;font-size:8pt}
+  .svc .svc-menu-list>div {padding-block:5mm;break-inside:avoid}
+  .svc .svc-menu-img {width:36mm;height:27mm}
+  .svc .svc-actions {padding-top:3mm;margin-top:3mm}
+  .svc.svc-service {line-height:1.25}
+  .svc-service .svc-masthead {margin-bottom:3mm;padding-bottom:2mm}
+  .svc-service .svc-plan {padding-block:1.5mm}
+  .svc-service .svc-grid,.svc-service td,.svc-service th {padding-block:1mm}
+  .svc-service .svc-kitchen {padding:0;margin-top:3mm;border:0}
+  .svc-service .svc-kitchen-split {grid-template-columns:1fr 1.15fr;gap:5mm;font-size:9pt}
+  .svc-service .svc-kitchen-split p+p {margin-top:2mm}
+  .svc-service .svc-kitchen td,.svc-service .svc-kitchen th {padding:.7mm}
+  .svc-service .svc-disclaimer {break-before:avoid}
+}
+@media screen and (max-width:600px){
+.svc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.svc-grid>*{min-width:0;overflow-wrap:anywhere}
+.svc .svc-grid input[type=number]{width:100%;min-width:0;padding:.55rem .4rem}
+.svc-grid-label{font-size:.8rem}
+.svc table{table-layout:fixed}.svc td,.svc th{white-space:normal;overflow-wrap:anywhere}
+.svc-counts span{white-space:normal}
+.svc-total input{flex-shrink:1;min-width:4rem}
+.svc-menu-list>div{gap:.85rem}
+.svc-menu-list h2{overflow-wrap:anywhere}
+.svc-stock-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.svc-stock-row input[type=number]{width:100%;min-width:0;padding:.55rem .25rem}
+.svc-stock-row>*{overflow-wrap:anywhere}
+}
+
+.train-page { padding: 1.75rem 0 5rem; }
+.train-page :is(h1,h2,h3,p) { margin: 0; }
+.train-page h1 { font-size: clamp(2.5rem,5.2vw,4.5rem); line-height: 1.06; text-wrap: balance; }
+.train-page h2 { font-size: clamp(1.9rem,3.3vw,3rem); line-height: 1.12; text-wrap: balance; }
+.train-page p:not(.eyebrow) { margin-top: 1rem; line-height: 1.58; }
+.train-page .eyebrow { margin-bottom: 1rem; }
+.train-page :is(.btn,.textlink) { white-space: normal; }
+.train-page button { cursor: pointer; }
+.train-page img { display: block; object-fit: cover; }
+.train-intro { padding: 1.6rem 0 2rem; }
+.train-lead { max-width: 44rem; font-size: clamp(1.05rem,1.5vw,1.22rem); }
+.train-meta,.train-note,.train-page small { color: var(--muted); font-size: .89rem; line-height: 1.5; }
+.train-meta { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.train-page .train-back { margin-bottom: 2.2rem; }
+.train-filters,.train-actions,.train-answers,.train-book-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+.train-filters { border-top: 1px solid var(--line); padding: 1.4rem 0; }
+.train-filters button,.train-row,.train-lesson nav button { background: none; border: 0; font: inherit; color: var(--ink); text-align: left; }
+.train-filters button { border-radius: 3rem; border: 1px solid var(--line); min-height: 2.75rem; padding: .5rem 1.1rem; font-weight: 550; font-size: .92rem; }
+.train-filters button:hover { border-color: var(--green); }
+.train-filters button[aria-pressed=true],.train-answers button[aria-pressed=true] { background: var(--green); color: var(--white); }
+.train-answers button[aria-pressed=true]::before { content: '✓'; }
+.train-filters span { font-size: .9rem; color: var(--muted); margin-left: auto; }
+.train-feature { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); background: var(--sage); align-items: stretch; border-radius: 1rem; overflow: hidden; }
+.train-feature-img { width: 100%; height: 100%; min-height: 23rem; max-height: 31rem; }
+.train-feature>div { padding: clamp(2rem,3.7vw,3.8rem); align-self: center; }
+.train-actions { margin-top: 1.65rem; gap: 1.4rem; }
+.train-list { margin: 1.2rem 0 1.8rem; }
+.train-row { padding: 1.4rem 0; width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6rem; border-bottom: 1px solid var(--line); }
+.train-row:hover .train-row-title { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.train-thumb { width: 8rem; height: 5.4rem; border-radius: .45rem; }
+.train-row-title { display: block; margin-bottom: .5rem; font-family: var(--serif); font-size: clamp(1.3rem,2.25vw,1.85rem); line-height: 1.22; }
+.train-detail,.train-guide,.train-lesson { display: grid; gap: clamp(2rem,6vw,5.5rem); align-items: start; }
+.train-detail { grid-template-columns: minmax(0,1.65fr) minmax(21rem,1fr); }
+.train-detail article h1,.train-guide h1 { font-size: clamp(2.4rem,4.4vw,4rem); }
+.train-banner,.train-lesson-img { width: 100%; aspect-ratio: 2.15; border-radius: .8rem; margin: 2rem 0; }
+.train-topics { margin: 1.2rem 0 2rem; padding: 0; list-style: none; counter-reset: train; }
+.train-topics li { padding: .95rem 0; display: flex; gap: 1rem; border-top: 1px solid var(--line); line-height: 1.55; counter-increment: train; }
+.train-topics li::before { content: counter(train,decimal-leading-zero); font-family: var(--serif); color: var(--rust); font-weight: 600; }
+.train-panel { padding: clamp(1.4rem,3vw,2.5rem); border-radius: 1rem; background: var(--sage); }
+.train-panel h2,.train-guide h2 { font-size: clamp(1.6rem,2.5vw,2.25rem); }
+.train-panel h3,.train-guide h2 { margin-top: 2rem; }
+.train-panel .textlink { margin-top: 1rem; }
+.train-page form { margin-top: 1.5rem; display: grid; gap: 1rem; }
+.train-page label { display: grid; gap: .42rem; font-size: .95rem; font-weight: 600; }
+.train-page input:not([type="checkbox"]),.train-page select { min-width: 0; width: 100%; padding: .8rem; font: inherit; font-weight: 400; font-size: 1rem; background: var(--white); color: var(--ink); border: 1px solid var(--line); border-radius: .48rem; }
+.train-page input[readonly] { color: var(--muted); }
+.train-lesson { grid-template-columns: minmax(15rem,1fr) minmax(0,2.5fr); margin-top: 2.6rem; }
+.train-lesson nav button { display: flex; align-items: start; gap: .95rem; width: 100%; padding: 1.1rem .7rem; border-top: 1px solid var(--line); }
+.train-lesson nav button[aria-current],.train-lesson nav button:hover { background: var(--sage); font-weight: 600; }
+.train-lesson nav span { font-family: var(--serif); color: var(--rust); }
+.train-lesson article { scroll-margin-top: 7rem; }
+.train-lesson-img { margin-top: 0; aspect-ratio: 2.5; }
+.train-tip { padding: .5rem 1.25rem; border-left: 2px solid var(--rust); }
+.train-tip strong { display: block; color: var(--rust); }
+.train-lesson .train-actions { justify-content: space-between; }
+.train-answers { margin: 1.5rem 0; }
+.train-guide { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+.train-cover { width: 100%; height: clamp(34rem,47vw,42rem); border-radius: 1rem; }
+.train-guide .train-optin { cursor: pointer; display: flex; font-weight: 400; gap: .75rem; align-items: flex-start; line-height: 1.5; margin: .25rem 0; }
+.train-optin input { width: 1.3rem; height: 1.3rem; margin: .1rem 0; flex-shrink: 0; accent-color: var(--green); }
+.train-book-controls { justify-content: space-between; margin-bottom: 2.2rem; }
+.train-book-controls .train-back { margin: 0; }
+.train-booklet article { max-width: 49rem; margin: auto; background: var(--white); padding: clamp(1.5rem,4vw,3.5rem); border: 1px solid var(--line); }
+.train-booklet h2 { margin-top: 1.5rem; font-size: 1.85rem; }
+@media (max-width: 850px) {
+  .train-detail,.train-guide,.train-lesson,.train-feature { grid-template-columns: minmax(0,1fr); }
+  .train-guide { gap: 1.5rem; }
+  .train-cover,.train-feature-img { height: auto; min-height: 0; aspect-ratio: 1.8; }
+  .train-lesson { gap: 1.25rem; margin-top: 1.4rem; }
+  .train-lesson nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .train-lesson nav button { font-size: .92rem; padding: .8rem; gap: .55rem; }
+  .train-lesson-img { aspect-ratio: 1.9; margin-bottom: 1.4rem; }
+}
+@media (max-width: 560px) {
+  .train-page { padding: 1.4rem 0 3.2rem; }
+  .train-intro { padding-top: .45rem; }
+  .train-filters { gap: .42rem; }
+  .train-filters button { font-size: .88rem; padding: .45rem .85rem; }
+  .train-filters span { width: 100%; margin: .4rem 0 0; }
+  .train-feature>div { padding: 1.4rem; }
+  .train-actions { gap: 1.1rem; }
+  .train-row { gap: .9rem; }
+  .train-thumb { width: 4rem; height: 4.8rem; }
+  .train-lesson nav button { padding: .65rem .45rem; line-height: 1.35; }
+  .train-page .train-back { margin-bottom: 1.4rem; }
+  .train-page .train-book-controls .train-back { margin-bottom: 0; }
+}
+@media print {
+  .train-book-controls { display: none !important; }
+  .train-page,.train-booklet article { padding: 0; border: 0; }
+  .train-booklet article { max-width: none; font-size: 11pt; }
+  .train-booklet h1 { font-size: 29pt; }
+  .train-booklet h2 { font-size: 18pt; margin-top: 10pt; }
+  .train-booklet :is(h1,h2) { break-after: avoid; }
+  .train-booklet :is(li,p) { break-inside: avoid; }
+  .train-booklet .train-banner { height: 48mm; margin: 12pt 0; }
+  .train-booklet .train-topics { margin: 8pt 0; }
+  .train-booklet .train-topics li { padding: 8pt 0; }
+}
+@media screen and (max-width:460px){
+.train-row{grid-template-columns:auto minmax(0,1fr) auto;gap:.6rem}
+.train-row>span{overflow-wrap:anywhere}
+.train-row-title{font-size:1.14rem}
+.train-thumb{width:3.3rem;height:4rem}
+.train-feature h2,.train-page h1{overflow-wrap:anywhere}
+}
+.trn-date {display:block;position:relative;min-width:0}
+.trn-date-label {color:var(--ink);pointer-events:none;position:absolute;left:.86rem;top:50%;transform:translateY(-50%);font-size:1rem;font-weight:400}
+.trn-date:not(:focus-within) input[type="date"]{color:transparent}
+.trn-date:focus-within .trn-date-label{display:none}
+</style>
+</head>
+<body>
+<div id="site"></div>
+<dialog id="panel" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status"></div>
+<!-- Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+- --
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<script>
+'use strict';
+const images={"apple":"prototype/assets/apple.webp","chef":"prototype/assets/chef.jpg","lentils":"prototype/assets/lentils.webp","mushroom":"prototype/assets/mushroom.webp","soup":"prototype/assets/soup.webp","veg":"prototype/assets/veg.jpg"}, iconPaths={"ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","BookOpenCheck":"<path d=\"M12 21V7\"/><path d=\"m16 12 2 2 4-4\"/><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"/>","GraduationCap":"<path d=\"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z\"/><path d=\"M22 10v6\"/><path d=\"M6 12.5V16a6 3 0 0 0 12 0v-3.5\"/>","Carrot":"<path d=\"M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7zM8.64 14l-2.05-2.04M15.34 15l-2.46-2.46\"/><path d=\"M22 9s-1.33-2-3.5-2C16.86 7 15 9 15 9s1.33 2 3.5 2S22 9 22 9z\"/><path d=\"M15 2s-2 1.33-2 3.5S15 9 15 9s2-1.84 2-3.5C17 3.33 15 2 15 2z\"/>","Wheat":"<path d=\"M2 22 16 8\"/><path d=\"M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"/><path d=\"M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"/><path d=\"M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z\"/><path d=\"M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z\"/><path d=\"M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"/><path d=\"M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"/><path d=\"M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z\"/>","Globe":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\"/><path d=\"M2 12h20\"/>","Globe2":"<path d=\"M21.54 15H17a2 2 0 0 0-2 2v4.54\"/><path d=\"M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17\"/><path d=\"M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","LogIn":"<path d=\"m10 17 5-5-5-5\"/><path d=\"M15 12H3\"/><path d=\"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4\"/>","CircleUserRound":"<path d=\"M17.925 20.056a6 6 0 0 0-11.851.001\"/><circle cx=\"12\" cy=\"11\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","Sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\"/><path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\"/><path d=\"M5 21h14\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Leaf":"<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>","Heart":"<path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","CookingPot":"<path d=\"M2 12h20\"/><path d=\"M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8\"/><path d=\"m4 8 16-4\"/><path d=\"m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8\"/>","Flame":"<path d=\"M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","FileDown":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","Bookmark":"<path d=\"M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z\"/>","Accessibility":"<circle cx=\"16\" cy=\"4\" r=\"1\"/><path d=\"m18 19 1-7-6 1\"/><path d=\"m5 8 3-3 5.5 3-2.36 3.5\"/><path d=\"M4.24 14.5a5 5 0 0 0 6.88 6\"/><path d=\"M13.76 17.5a5 5 0 0 0-6.88-6\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","Minus":"<path d=\"M5 12h14\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","Mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","Lock":"<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Type":"<path d=\"M12 4v16\"/><path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/><path d=\"M9 20h6\"/>","Contrast":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 18a6 6 0 0 0 0-12v12z\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","ScanSearch":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"m16 16-1.9-1.9\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","CirclePlay":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\"/><circle cx=\"12\" cy=\"12\" r=\"10\"/>","CircleArrowRight":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m12 16 4-4-4-4\"/><path d=\"M8 12h8\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Newspaper":"<path d=\"M15 18h-5\"/><path d=\"M18 14h-8\"/><path d=\"M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2\"/><rect width=\"8\" height=\"4\" x=\"10\" y=\"6\" rx=\"1\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Languages":"<path d=\"m5 8 6 6\"/><path d=\"m4 14 6-6 2-3\"/><path d=\"M2 5h12\"/><path d=\"M7 2h1\"/><path d=\"m22 22-5-10-5 10\"/><path d=\"M14 18h6\"/>","Utensils":"<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2\"/><path d=\"M7 2v20\"/><path d=\"M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>","Salad":"<path d=\"M7 21h10\"/><path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\"/><path d=\"M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-2.77 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.51 2.51 0 0 1 .03 1.1\"/><path d=\"m13 12 4-4\"/><path d=\"M10.9 7.25A3.99 3.99 0 0 0 4 10c0 .73.2 1.41.54 2\"/>","Soup":"<path d=\"M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9Z\"/><path d=\"M7 21h10\"/><path d=\"M19.5 12 22 6\"/><path d=\"M16.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.73 1.62\"/><path d=\"M11.25 3c.27.1.8.53.74 1.36-.05.83-.93 1.2-.98 2.02-.06.78.33 1.24.72 1.62\"/><path d=\"M6.25 3c.27.1.8.53.75 1.36-.06.83-.93 1.2-1 2.02-.05.78.34 1.24.74 1.62\"/>","ShoppingBasket":"<path d=\"m15 11-1 9\"/><path d=\"m19 11-4-7\"/><path d=\"M2 11h20\"/><path d=\"m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4\"/><path d=\"M4.5 15.5h15\"/><path d=\"m5 11 4-7\"/><path d=\"m9 11 1 9\"/>","ChefHat":"<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\"/><path d=\"M6 17h12\"/>","ShoppingCart":"<circle cx=\"8\" cy=\"21\" r=\"1\"/><circle cx=\"19\" cy=\"21\" r=\"1\"/><path d=\"M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12\"/>","NotebookText":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M9.5 8h5\"/><path d=\"M9.5 12H16\"/><path d=\"M9.5 16H14\"/>","BookMarked":"<path d=\"M10 2v8l3-3 3 3V2\"/><path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\"/>","Apple":"<path d=\"M12 6.528V3a1 1 0 0 1 1-1h0\"/><path d=\"M18.237 21A15 15 0 0 0 22 11a6 6 0 0 0-10-4.472A6 6 0 0 0 2 11a15.1 15.1 0 0 0 3.763 10 3 3 0 0 0 3.648.648 5.5 5.5 0 0 1 5.178 0A3 3 0 0 0 18.237 21\"/>","LibraryBig":"<rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"/><path d=\"M7 3v18\"/><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","Sun":"<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"m4.93 4.93 1.41 1.41\"/><path d=\"m17.66 17.66 1.41 1.41\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"m6.34 17.66-1.41 1.41\"/><path d=\"m19.07 4.93-1.41 1.41\"/>","Snowflake":"<path d=\"m10 20-1.25-2.5L6 18\"/><path d=\"M10 4 8.75 6.5 6 6\"/><path d=\"m14 20 1.25-2.5L18 18\"/><path d=\"m14 4 1.25 2.5L18 6\"/><path d=\"m17 21-3-6h-4\"/><path d=\"m17 3-3 6 1.5 3\"/><path d=\"M2 12h6.5L10 9\"/><path d=\"m20 10-1.5 2 1.5 2\"/><path d=\"M22 12h-6.5L14 15\"/><path d=\"m4 10 1.5 2L4 14\"/><path d=\"m7 21 3-6-1.5-3\"/><path d=\"m7 3 3 6h4\"/>","Lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>"};
+
+const appState={route:'home',lang:'fr',large:false,contrast:false,plan:'free'};
+const t=(fr,en)=>appState.lang==='en'?en:fr;
+const num=(value,digits=2)=>Number(value).toLocaleString(t('fr-FR','en-GB'),{maximumFractionDigits:digits});
+const safe=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function photo(id,alt,cls=''){return `<img class="${cls}" data-photo="${id}" src="${images[id]}" alt="${safe(alt)}">`}
+function icon(name,size=20){return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${iconPaths[name]||''}</svg>`}
+function artichoke(){
+  const petals=`<path d="M24 44Q8 42 5 25Q12 25 18 31M8 25Q4 17 7 11Q14 13 19 20M11 12Q12 7 17 4Q20 6 22 11M14 28Q11 23 12 16Q21 19 24 27M15 37Q10 34 8 29M8 14L10 21M16 20L18 25M14 8L16 13M17 35Q11 32 6 26M19 41Q15 40 12 37"/><path d="M24 53L21 53L22 44"/>`;
+  return `<svg class="artichoke" viewBox="0 0 48 56" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${petals}<g transform="translate(48 0) scale(-1 1)">${petals}</g><path d="M17 18Q18 12 24 9Q30 13 31 18M19 6L24 1L29 6M21 19L24 14L27 19M24 44Q11 37 24 26Q37 37 24 44Z" fill="var(--paper)"/><path d="M24 31L24 41M21 35L23 40M27 35L25 40" stroke-width="1.1"/></svg>`
+}
+function wordmark(){return `<a href="#home" class="wordmark" aria-label="Le Référentiel Végétal">${artichoke()}<span>Le Référentiel<br>Végétal</span></a>`}
+function navItems(){return [['home',t('Accueil','Home')],['recipes',t('Recettes','Recipes')],['training',t('Formations','Training')],['resources',t('Ressources','Resources')]]}
+function topBar(){
+  const active=({recipe:'recipes',lesson:'training',programme:'training',guide:'resources',booklet:'resources'})[appState.route]||appState.route;
+  return `<a class="skip" href="#content" onclick="event.preventDefault();el('content').focus()">${t('Aller au contenu','Skip to content')}</a><header class="top"><div class="wrap topline">${wordmark()}
+    <nav class="navdesk">${navItems().map(([key,name])=>`<a href="#${key}" ${active===key?'aria-current="page"':''}>${name}</a>`).join('')}</nav>
+    <div class="head-tools">
+    <button class="square search-shortcut" onclick="openSearch()" aria-label="${t('Rechercher','Search')}">${icon('Search',21)}</button>
+    <button class="language" onclick="languagePanel()" aria-label="${t('Choisir la langue','Choose language')}">${appState.lang.toUpperCase()} ${icon('ChevronDown',15)}</button>
+    <button class="btn pro" onclick="proPanel()">${icon('UserRound',17)}${t('Espace pro','Pro area')}</button>
+    <button class="square mobile-nav" onclick="navPanel()" aria-label="Menu">${icon('Menu',25)}</button>
+    </div></div><nav class="mobile-routes">${navItems().slice(1).map(([key,name])=>`<a href="#${key}">${name}</a>`).join('')}</nav></header>`
+}
+function footer(){
+ return `<footer class="bottom"><div class="wrap"><div class="footline">${wordmark()}<div class="footlinks"><button onclick="go('guide')">${t('Guide gratuit','Free guide')}</button><button onclick="go('direction')">${t('Direction artistique','Visual direction')}</button><button onclick="languagePanel()">${icon('Accessibility',17)}${t('Affichage et langue','Display and language')}</button></div></div>
+ <p>${t('Prototype de travail · Contenus et chiffres fictifs, sans validation professionnelle. Aucune donnée transmise.','Review prototype · Illustrative content and figures without professional validation. No data is sent.')}</p></div></footer>`
+}
+const el=id=>document.getElementById(id);
+let toastTimer;
+function toast(msg){el('toast').textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el('toast').textContent='',4300)}
+function panel(title,inner){
+ const node=el('panel');
+ node.innerHTML=`<div class="panel-head"><h2 id="dialog-title">${title}</h2><button class="square" aria-label="${t('Fermer','Close')}" onclick="dismiss()">${icon('X',24)}</button></div>${inner}`;
+ if(!node.open)node.showModal()
+}
+function dismiss(){el('panel').close()}
+el('panel').addEventListener('click',e=>{if(e.target===el('panel')){const r=el('panel').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dismiss()}})
+function navPanel(){
+ panel('Menu', `<div class="menu-stack">${navItems().concat([['guide',t('Le guide gratuit','Free guide')]]).map(([key,name])=>`<button onclick="go('${key}')">${name}${icon('ArrowRight')}</button>`).join('')}<button onclick="languagePanel()">${t('Affichage et langue','Display and language')}${icon('Accessibility')}</button>
+ <button onclick="proPanel()">${t('Espace pro','Pro area')}${icon('UserRound')}</button></div>`)
+}
+function languagePanel(){
+ panel(t('Affichage et langue','Display and language'),`<div class="menu-stack">
+ ${[['fr','Français'],['en','English']].map(([val,label])=>`<button onclick="setLanguage('${val}')" lang="${val}" aria-pressed="${val===appState.lang}">${label}${val===appState.lang?icon('Check'):''}</button>`).join('')}
+ ${[['large',t('Texte agrandi','Larger text')],['contrast',t('Contraste élevé','High contrast')]].map(([key,title])=>`<button onclick="toggleMode('${key}')" aria-pressed="${appState[key]}">${title}<span class="toggle">${appState[key]?t('Oui','On'):t('Non','Off')}</span></button>`).join('')}</div>`)
+}
+function setLanguage(lang){appState.lang=lang;dismiss();paint()}
+function toggleMode(key){appState[key]=!appState[key];document.documentElement.classList.toggle(key,appState[key]);languagePanel();el('panel').querySelectorAll('[aria-pressed]')[key==='large'?2:3].focus()}
+function proPanel(){
+ const options=[
+ ['free',t('Visiteur','Visitor'),t('Une recette sur cinq en accès libre pour 100 convives.','One in five recipes available free for 100 diners.')],
+ ['personal',t('Abonnement individuel','Individual subscription'),t('Adapter les quantités et imprimer une fiche technique.','Scale ingredients and print a technical sheet.')],
+ ['kitchen',t('Cuisine collective','Institutional kitchen'),t('Préparer le déjeuner pour 115 convives, le menu et le brouillon de commande.','Plan the 115-person lunch, the menu and a draft order.')]];
+ panel(t('Espace pro','Pro area'),`<p class="panel-note">${t('Choisissez un profil de démonstration. Aucun compte ni paiement réel.','Choose a demonstration profile. No live accounts or payments.')}</p><div class="menu-stack">${options.map(([key,name,note])=>`<button onclick="setPlan('${key}')"><span><b>${name}</b><small>${note}</small></span>${icon('ArrowRight')}</button>`).join('')}</div><p class="panel-note">${t('Le projet prévoit 20 % de recettes en libre accès. Les formations sont vendues séparément.','The planned free collection covers 20% of recipes. Training is sold separately.')}</p>`)
+}
+function setPlan(plan){
+ appState.plan=plan;dismiss();
+ if(plan==='kitchen'){
+    if(JSON.stringify([svc.total,svc.minced,svc.puree,...svc.enriched])!=='["115","10","15","10","5","5"]'||svc.supply.some((r,i)=>r.packs!==null||+r.stock!==svcIngredients[i][4]||+r.delivery!==svcIngredients[i][5])){
+    panel(t('Reprendre le service ?','Resume service?'),`<div class="menu-stack"><button onclick="go('service')">${t('Reprendre mes modifications','Continue with my edits')}${icon('ArrowRight')}</button><button onclick="resetService();go('service')">${t('Rétablir l’exemple de 115 convives','Reset the 115-person example')}${icon('RotateCcw')}</button></div>`);return}
+    go('service');return
+ }
+ if(plan==='free')openRecipe('lentils','regular',false,100);
+ else if(appState.route==='recipe'){paint();toast(t('Profil individuel activé','Individual profile enabled'))}
+ else openRecipe('lentils','regular',false,115)
+}
+function openSearch(){
+ panel(t('Chercher une recette','Find a recipe'),`<form class="quick-search" onsubmit="event.preventDefault();startSearch(this.query.value)"><label for="quick-q">${t('Recette ou ingrédient','Recipe or ingredient')}</label><div class="searchbox">${icon('Search')}<input autofocus autocomplete="off" id="quick-q" name="query" placeholder="${t('Lentilles, carotte, pomme…','Lentils, carrots, apple…')}"><button class="square" type="submit" aria-label="${t('Rechercher','Search')}">${icon('ArrowRight')}</button></div></form>
+ <div class="menu-stack">${[t('Lentilles','Lentils'),t('Courge','Squash'),t('Champignons','Mushrooms')].map(q=>`<button onclick="startSearch('${q}')">${q}${icon('ArrowUpRight',17)}</button>`).join('')}</div>`)
+}
+function home(){
+ const features=[
+   ['soup',t('Recette de saison','Seasonal recipe'),t('Velouté de courge aux graines torréfiées','Squash soup with toasted seeds'),"openRecipe('soup')",t('Entrée · 35 min','Starter · 35 min')],
+   ['chef',t('Formation','Training'),t('Cuisiner végétal pour 100 convives','Plant-based cooking for 100'),"trn.course=0;trn.enquiry=false;go('programme')",t('Atelier sur site et cours en ligne','On-site workshop and online lessons')],
+   ['veg',t('Ressource','Resource'),t('De la saison au menu','From harvest to menu'),"go('resources')",t('Saisonnalité et approvisionnement','Seasonal sourcing')]];
+ return `<div class="wrap">
+ <section class="hero"><div class="hero-copy">
+ <div class="kicker">${t('Cuisine et nutrition','Cooking and nutrition')}</div>
+ <h1>${t('Le <em>végétal</em> en <br>restauration <br>collective<span>.</span>','<em>Plant-based</em> <br>cooking for <br>institutions<span>.</span>')}</h1>
+ <p>${t('Des recettes pour 100 convives, des repères nutritionnels et des formations pour les équipes de cuisine et de soin.','Recipes for 100 diners, nutrition resources and practical training for kitchen and care teams.')}</p>
+ <div class="actions"><a class="btn" href="#recipes">${t('Explorer les recettes','Explore recipes')} ${icon('ArrowRight',18)}</a><a href="#training" class="btn secondary">${t('Nos formations','Our courses')}</a></div>
+ </div>
+ <button class="hero-art" onclick="openRecipe('lentils')">
+ ${photo('lentils',t('Lentilles vertes et carottes rôties','Green lentils and roasted carrots'))}
+ <span class="caption"><span><small>${t('Recette du moment','Featured recipe')}</small><strong>${t('Lentilles vertes et carottes rôties','Green lentils and roasted carrots')}</strong></span><i>${icon('ArrowUpRight',23)}</i></span></button></section>
+ <section class="features"><div class="section-line"><h2>${t('À la une','In focus')}</h2><span></span></div><div class="trio">${features.map(([id,tag,title,action,description])=>`<button class="story" onclick="${action}"><span class="story-img">${photo(id,'')}<span class="tag">${tag}</span></span><span class="story-title">${title}${icon('ArrowUpRight',22)}</span><small>${description}</small></button>`).join('')}</div></section>
+ <section class="greenband"><div><div class="eyebrow">${t('Démonstration · Cas pratique','Demonstration · Scenario')}</div><h2>${t('Un déjeuner pour 115 convives','Lunch for 115 diners')}</h2><p>${t('Répartissez les portions, imprimez le menu et estimez les achats du plat principal.','Split portions, print the menu and estimate purchases for the main course.')}</p></div><button class="btn" onclick="setPlan('kitchen')">${t('Préparer le service','Plan the service')}${icon('ArrowRight')}</button></section>
+ <section class="book-promo"><div class="mini-book">${artichoke()}<strong>Plus de végétal<br>au menu</strong></div><div><div class="eyebrow">${t('Guide gratuit','Free guide')}</div><h2>Plus de végétal au menu</h2><p>${t('Trois gestes à essayer en cuisine avec votre équipe.','Three practical tips to try with your kitchen team.')}</p><button class="textlink" onclick="go('guide')">${t('Découvrir le guide','Explore the guide')}${icon('ArrowRight',18)}</button></div></section>
+ </div>`
+}
+function resources(){
+ const entries=[
+ [t('Saisonnalité','Seasonality'),t('De la saison au menu','From harvest to menu'),t('Pour préparer le menu du jour, distinguez la période de récolte, la disponibilité chez le fournisseur et l’origine du lot. Exemple du projet : la pomme peut être proposée toute l’année, même hors récolte.','When planning a menu, distinguish harvest season, supplier availability and batch origin. The project treats apples as available all year, even outside harvest season.'),'',''],
+ [t('Données nutritionnelles','Nutrient data'),t('Lire une fiche Ciqual','Reading a Ciqual record'),t('Les teneurs sont exprimées pour 100 g de partie comestible. Une valeur manquante reste inconnue. Elle ne vaut pas zéro. Les données de ce prototype sont fictives.','Values refer to 100 g of edible food. A missing value is unknown and cannot be read as zero. Prototype data are illustrative.'),'ANSES · Ciqual 2025','https://ciqual.anses.fr/'],
+ [t('Information alimentaire','Food information'),t('Allergènes et variantes','Allergens and variations'),t('Examinez les ingrédients de la version servie, y compris la sauce et les ajouts. Les risques de contact croisé se vérifient séparément avec l’équipe sur place.','Review the ingredients in the version being served, including sauces and additions. Check cross-contact risks separately with the local team.'),t('Commission européenne','European Commission'),'https://food.ec.europa.eu/food-safety/campaign-2026/allergies_en'],
+ [t('Repères professionnels','Professional guidance'),t('Textures et niveaux IDDSI','Textures and IDDSI levels'),t('Les niveaux des boissons et des aliments sont distincts. Le choix d’une texture dans la maquette ne constitue ni une prescription ni une validation.','Drink and food levels are separate. Selecting a texture in the prototype does not prescribe or validate it.'),'IDDSI','https://www.iddsi.org/standards/framework'],
+ [t('Restauration collective','Institutional catering'),t('EGAlim et achats durables','EGAlim and sustainable purchasing'),t('Retrouvez les ressources sur les achats et les démarches de télédéclaration sur la plateforme publique ma cantine.','Explore purchasing and reporting resources on the French public platform ma cantine.'),'ma cantine','https://ma-cantine.agriculture.gouv.fr/']];
+ return `<div class="wrap innerpage"><div class="kicker">${t('Bibliothèque','Library')}</div><h1>${t('Ressources et repères','Resources and guidance')}</h1><div class="resource-grid">${photo('veg',t('Légumes de saison','Seasonal vegetables'))}<div>${entries.map(([tag,name,body,source,url],idx)=>`<details ${idx===0?'open':''}><summary><span><small class="eyebrow">${tag}</small>${name}</span>${icon('ChevronDown')}</summary><p>${body}</p>${url?`<a href="${url}" target="_blank" rel="noreferrer" class="textlink">${source} ${icon('ArrowUpRight',16)}</a>`:`<a href="#recipes" class="textlink">${t('Voir les recettes','Browse recipes')} ${icon('ArrowRight',17)}</a>`}</details>`).join('')}</div></div><p class="note">${t('Sélection de démonstration à relire avant publication. Les liens externes nécessitent Internet.','Sample selection for editorial review. External links require internet access.')}</p></div>`
+}
+function direction(){
+ return `<section class="wrap innerpage mood"><div class="kicker">${t('Proposition à valider','For review')}</div><h1>${t('Direction artistique','Visual direction')}</h1><p class="lede">${t('Des légumes de saison, des gestes précis et la lumière naturelle d’une cuisine en activité.','Seasonal vegetables, precise gestures and natural light in a working kitchen.')}</p>
+ <div class="moodpics">${photo('lentils',t('Plat illustratif','Dish study'))}${photo('chef',t('Geste de cuisine','Kitchen technique'))}${photo('veg',t('Légumes','Produce'))}</div>
+ <div class="duo"><div><h2>${t('Palette','Palette')}</h2><div class="swatches">${[['#203F32',t('Laurier','Laurel')],['#FCFBF5',t('Ivoire','Ivory')],['#E8EEE2',t('Sauge','Sage')],['#A44B30','Terracotta']].map(([color,name])=>`<div><span style="background:${color}"></span>${name}<br><small>${color}</small></div>`).join('')}</div></div>
+ <div><h2>${t('Typographie','Typography')}</h2><h3>Fraunces <em>Italic</em></h3><p>DM Sans · Aa Bb Cc Éé Œœ 012345</p></div></div>
+ <p class="note">${t('Étude uniquement. Symbole d’artichaut provisoire. Visuels de plats générés pour la maquette, à remplacer par des prises de vue validées. Photographies de référence sous licence Unsplash','Study only. Temporary artichoke symbol. Generated dish concepts to be replaced with approved photography. Reference photos under the Unsplash licence')} · <a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/DbLXK1n27Hc">Jonathan Borba</a> · <a target="_blank" rel="noreferrer" href="https://unsplash.com/photos/BM3-VAPeoFg">engin akyurt</a>.</p><a href="#home" class="textlink">${t('Retour à l’accueil','Back home')} ${icon('ArrowRight')}</a></section>`
+}
+const routes=['home','recipes','recipe','service','menu','order','training','programme','lesson','guide','booklet','resources','direction'];
+function go(route){
+ if(!routes.includes(route))return;
+ dismiss(); if(location.hash!=='#'+route)location.hash=route;else loadRoute();
+}
+window.addEventListener('hashchange',loadRoute);
+function loadRoute(){
+ const key=location.hash.slice(1);
+ if(key==='content'){el('content')?.focus();return}
+ dismiss();appState.route=routes.includes(key)?key:'home';paint();
+ window.scrollTo(0,0);el('content').focus({preventScroll:true});
+}
+function paint(){
+ const key=appState.route;
+ document.documentElement.lang=appState.lang;
+ const svcRoute=['service','menu','order'].includes(key);
+ if(svcRoute&&appState.plan!=='kitchen'){
+    el('site').innerHTML=topBar()+'<main class="wrap innerpage" id="content" tabindex="-1"><h1>'+t('Cuisine collective','Kitchen area')+'</h1><button class="btn" onclick="proPanel()">'+t('Choisir un profil','Choose a profile')+'</button></main>'+footer();
+    proPanel();return
+ }
+ const body=key==='home'?home():key==='recipes'?recipes():key==='recipe'?recipePage():key==='resources'?resources():key==='direction'?direction():svcRoute?servicePage(key):trainingPage(key);
+ el('site').innerHTML=`${topBar()}<main id="content" tabindex="-1">${body}</main>${footer()}`;
+ if(key==='recipes')updateSearch();
+ if(svcRoute)bindService(key);
+ if(['training','programme','lesson','guide','booklet'].includes(key)&&typeof bindTraining==='function')bindTraining(key);
+ document.title=(el('content').querySelector('h1')?.innerText.replaceAll('\n',' ')||t('Accueil','Home'))+' · Le Référentiel Végétal';
+}
+
+
+
+// Illustrative adult recipes. No live nutritional database, laboratory data or clinical validation.
+const ingredientNames={
+ radish:['Radis','Radishes'],egg:['Sauce · Œufs durs','Dressing · Hard-boiled eggs','oeuf egg'],vinegar:['Sauce · Vinaigre de cidre','Dressing · Cider vinegar'],mustard:['Sauce · Moutarde','Dressing · Mustard'],
+ carrot:['Carottes','Carrots','carotte carrot'],lentil:['Lentilles vertes sèches','Dry green lentils','lentille lentil'],oil:['Huile d’olive','Olive oil','huile olive'],parsley:['Persil frais','Fresh parsley'],lemon:['Jus de citron','Lemon juice'],
+ milk:['Lait en poudre','Milk powder','dairy lait écrémé'],squash:['Courge','Squash','pumpkin potiron potimarron'],water:['Eau','Water'],seeds:['Graines de courge','Pumpkin seeds'],apple:['Pommes','Apples','pomme apple'],cinnamon:['Cannelle','Cinnamon'],oats:['Flocons d’avoine','Rolled oats','gluten'],rice:['Riz','Rice'],mushroom:['Champignons','Mushrooms'],cheese:['Fromage à pâte dure sans présure animale','Vegetarian hard cheese','milk lait dairy'],onion:['Oignon','Onion'],butter:['Beurre','Butter','milk lait dairy']
+};
+const demoRecipes={
+ lentils:{name:['Lentilles vertes et carottes rôties','Green lentils and roasted carrots'],type:1,time:50,prep:15,season:[2,3,4],base:[['carrot',80],['lentil',30],['oil',5],['parsley',2],['lemon',3]],allergens:[],textures:['regular','minced','puree'],nutr:[160,180,6,23,6],cost:.4019,
+ text:['La douceur des carottes rôties, le fondant des lentilles et une pointe de citron au dernier moment.','Sweet roasted carrots and tender lentils, finished with a squeeze of lemon.'],
+ tips:['Répartissez les carottes sur une seule couche. Trop serrées, elles cuisent à la vapeur au lieu de dorer.','Spread the carrots out in one layer. Crowded trays trap steam and prevent browning.'],
+ steps:[['Préparer les légumes','Prepare the vegetables','Laver et parer les carottes, puis les couper en deux dans la longueur. Ciseler le persil.','Wash and trim the carrots, then halve them lengthways. Chop the parsley.'],['Cuire séparément','Cook separately','Rôtir les carottes avec une partie de l’huile. Cuire les lentilles à l’eau puis les égoutter.','Roast the carrots with some of the oil. Cook the lentils in water, then drain.'],['Assaisonner et dresser','Season and plate','Mélanger les lentilles avec le reste d’huile, le persil et le jus de citron. Ajouter les carottes.','Toss the lentils with the remaining oil, parsley and lemon juice. Add the carrots.']]},
+ soup:{name:['Velouté de courge','Squash soup'],type:0,time:35,prep:10,season:[3,4],base:[['squash',140],['water',80],['oil',3],['seeds',3],['parsley',1]],allergens:[],textures:['regular'],nutr:[200,99,2,13,4],cost:.48,
+ text:['Un velouté d’automne aux graines de courge torréfiées.','A smooth autumn soup topped with toasted pumpkin seeds.'],tips:['Réservez une partie du liquide pour ajuster le velouté avant le service.','Set aside some liquid to adjust the consistency before serving.'],steps:[['Préparer','Prepare','Peler et découper la courge. Cuire les dés dans l’eau.','Peel and dice the squash. Cook in water.'],['Mixer','Blend','Mixer avec l’huile. Ajouter les graines torréfiées et le persil au service.','Blend with the oil. Add the toasted seeds and parsley at service.']]},
+ mushroom:{name:['Risotto aux champignons','Mushroom risotto'],type:1,time:40,prep:15,season:[1,3,4],base:[['mushroom',80],['rice',60],['water',170],['onion',15],['cheese',10],['butter',6],['parsley',2]],allergens:['milk'],textures:['regular'],nutr:[260,320,10,49,9],cost:1.32,
+ text:['Des champignons dorés et un riz crémeux, liés au beurre et au fromage.','Sautéed mushrooms and creamy rice, finished with butter and cheese.'],tips:['Faire revenir les champignons par petites quantités pour préserver leur coloration.','Brown the mushrooms in small batches.'],steps:[['Faire revenir','Sauté','Dorer les champignons dans le beurre. Faire suer les oignons puis nacrer le riz.','Brown mushrooms in butter. Soften the onions, then stir in the rice until translucent.'],['Lier','Finish','Verser progressivement l’eau chaude. Incorporer champignons, fromage et persil.','Add hot water gradually. Fold in the mushrooms, cheese and parsley.']]},
+ apple:{name:['Pommes au four','Baked apples'],type:2,time:45,prep:10,season:[1,2,3,4],base:[['apple',130],['oats',8],['cinnamon',.5],['water',15]],allergens:['gluten'],textures:['regular'],nutr:[125,101,1.5,21,1],cost:.38,
+ text:['Une pomme fondante garnie de flocons d’avoine et parfumée à la cannelle.','Tender apples filled with rolled oats and scented with cinnamon.'],tips:['Choisissez des fruits de même calibre afin de régulariser la cuisson.','Choose similarly sized apples so they cook evenly.'],steps:[['Garnir','Fill','Laver et évider les pommes. Mélanger les flocons avec la cannelle et garnir les fruits.','Wash and core the apples. Fill with oats mixed with cinnamon.'],['Cuire','Bake','Ajouter un fond d’eau dans le plat et cuire au four jusqu’à ce que la chair soit tendre.','Add a little water to the dish and bake until the apples are tender.']]}
+};
+demoRecipes.veg={name:['Crudités et sauce aux œufs','Raw vegetables with egg dressing'],type:0,time:20,prep:20,season:[1,2,3],base:[['carrot',50],['radish',35],['egg',20],['mustard',2],['vinegar',4],['oil',6],['parsley',1]],allergens:['egg','mustard'],textures:['regular'],nutr:[118,118,3.5,6,8],cost:.59,
+ text:['Carottes et radis croquants, servis avec une vinaigrette aux œufs durs et à la moutarde.','Crunchy carrots and radishes served with hard-boiled egg and mustard dressing.'],
+ tips:['Présenter la sauce à part pour conserver le croquant des légumes.','Serve the dressing on the side to keep the vegetables crisp.'],
+ steps:[['Tailler les légumes','Slice vegetables','Laver et tailler les carottes et les radis.','Wash and slice the carrots and radishes.'],['Préparer la sauce','Prepare the dressing','Écraser les œufs durs. Mélanger avec la moutarde, le vinaigre, l’huile et le persil.','Mash the hard-boiled eggs. Add mustard, vinegar, oil and parsley.']]};
+const textureLabels=()=>({regular:t('Normale','Regular'),minced:t('Hachée','Minced'),puree:t('Mixée','Puréed')});
+const enrichLabels=()=>({base:t('Sans enrichissement','Standard'),protein:t('Protéique','Protein'),energy:t('Énergétique','Energy'),both:t('Combiné','Combined')});
+const allergenLabels=()=>({milk:t('Lait','Milk'),egg:t('Œufs','Eggs'),gluten:t('Gluten','Gluten'),mustard:t('Moutarde','Mustard')});
+const dishTypes=()=>[t('Entrée','Starter'),t('Plat principal','Main course'),t('Dessert','Dessert')];
+const cleanStr=s=>s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'').replace(/œ/g,'oe').replace(/[’']/g,' ');
+const freshSearch=()=>({q:'',texture:'',enrichment:'',omit:[],season:'',type:''});
+let filters=freshSearch(), recState={id:'lentils',texture:'regular',enrichment:'base',qty:100};
+function variation(id,texture,enrichment){
+ const r=demoRecipes[id],milk=['protein','both'].includes(enrichment),oil=['energy','both'].includes(enrichment);
+ const ingredients=r.base.map(([key,g])=>[key,g+(oil&&key==='oil'?12:0)]);
+ if(milk)ingredients.push(['milk',16]);
+ const allergens=r.allergens?[...r.allergens,...(milk?['milk']:[])]:null;
+ const [weight,kcal,protein,carbs,fat]=r.nutr;
+ const nutritional=[weight+16*milk+12*oil,kcal+57.6*milk+108*oil,protein+5.44*milk,carbs+8*milk,fat+.4*milk+12*oil];
+ return {...r,id,texture,enrichment,ingredients,allergens,nutritional,milk,oil};
+}
+function matches(f){
+ const words=cleanStr(f.q).split(/[\s,;]+/).filter(x=>x&&!['de','des','et','and','d','a','the'].includes(x));
+ const hits=[];
+ for(const [id,r] of Object.entries(demoRecipes)){
+  if(f.season&&!r.season.includes(+f.season)||f.type!==''&&+f.type!==r.type)continue;
+  const versions=[];
+  for(const texture of r.textures){
+    if(f.texture&&texture!==f.texture)continue;
+    for(const extra of id==='lentils'?Object.keys(enrichLabels()):['base']){
+      if(f.enrichment&&extra!==f.enrichment)continue;
+      const v=variation(id,texture,extra);
+      if(f.omit.length&&(!v.allergens||f.omit.some(a=>v.allergens.includes(a))))continue;
+      const text=cleanStr([...r.name,...(id==='veg'?['sauce oeufs egg dressing']:[]),...v.ingredients.flatMap(([key])=>ingredientNames[key])].join(' '));
+      if(words.every(w=>text.includes(w)))versions.push(v);
+    }
+  }
+  if(versions.length)hits.push(versions[0]);
+ }
+ return hits;
+}
+function startSearch(q){filters={...freshSearch(),q};go('recipes')}
+function makeOptions(obj,selected,any=''){return (any?`<option value="" ${selected===''?'selected':''}>${any}</option>`:'')+Object.entries(obj).map(([k,name])=>`<option value="${k}" ${k===String(selected)?'selected':''}>${name}</option>`).join('')}
+function filterChange(key,value){filters[key]=value;updateSearch()}
+function updateSearch(){
+ const hits=matches(filters);
+ el('result-count').textContent=`${hits.length} ${t(hits.length<2?'recette':'recettes',hits.length===1?'recipe':'recipes')}`;
+ el('recipe-list').innerHTML=hits.length?hits.map(v=>`<button class="story" data-hit="${v.id}" onclick="openRecipe('${v.id}','${v.texture}','${v.enrichment}')"><span class="story-img">${photo(v.id,'')}<span class="tag">${dishTypes()[v.type]}</span></span>
+ <span class="story-title">${t(...v.name)}${icon('ArrowUpRight',21)}</span><small>${v.id==='lentils'?t('Accès libre','Free'):t('Premium','Premium')} · ${v.time} min · ${textureLabels()[v.texture]} · ${enrichLabels()[v.enrichment]}</small><small>${v.allergens?.length?t('Allergènes déclarés','Listed allergens')+' · '+v.allergens.map(a=>allergenLabels()[a]).join(', '):t('Exemple de recette','Sample recipe')}</small></button>`).join(''):`<div class="empty"><h3>${t('Aucune variante ne correspond','No matching preparation')}</h3><p>${t('Aucune recette de cet exemple ne répond à tous vos critères. Les exclusions restent actives.','No sample recipe meets all your criteria. Your exclusions are still active.')}</p><button onclick="startSearch('')" class="textlink">${icon('RotateCcw',17)} ${t('Effacer les filtres','Clear filters')}</button></div>`;
+}
+function recipes(){
+ const labels=[['texture',t('Texture','Texture'),textureLabels()],['enrichment',t('Enrichissement','Enrichment'),enrichLabels()],['type',t('Catégorie','Course'),dishTypes()],['season',t('Saison','Season'),{1:t('Printemps','Spring'),2:t('Été','Summer'),3:t('Automne','Autumn'),4:t('Hiver','Winter')}]];
+ return `<section class="wrap innerpage collection"><div class="kicker">${t('Recettes et nutrition','Recipes and nutrition')}</div>
+ <h1>${t('Le carnet de recettes','Recipe collection')}</h1><div class="finder">
+ <form class="searchbox" role="search" onsubmit="event.preventDefault();updateSearch();el('result-count').focus()">${icon('Search')}<input type="search" id="search" aria-label="${t('Rechercher un ingrédient ou une recette','Search by ingredient or recipe')}" oninput="filterChange('q',this.value)" value="${safe(filters.q)}" placeholder="${t('Un ingrédient, une recette…','Ingredient or recipe…')}"><button class="square" aria-label="${t('Rechercher','Search')}">${icon('ArrowRight')}</button></form>
+ <button class="textlink clearall" onclick="startSearch('')">${icon('RotateCcw',16)} ${t('Réinitialiser','Reset')}</button></div>
+ <div class="filtergrid">${labels.map(([key,label,values])=>`<label>${label}<select id="filter-${key}" onchange="filterChange('${key}',this.value)">${makeOptions(values,filters[key],t(key==='enrichment'?'Tous':'Toutes','Any'))}</select></label>`).join('')}</div>
+ <div class="allergen-filter" role="group" aria-label="${t('Exclure les allergènes','Exclude allergens')}"><b>${t('Exclure','Exclude')}</b>${Object.entries(allergenLabels()).map(([val,label])=>`<label><input type="checkbox" id="omit-${val}" ${filters.omit.includes(val)?'checked':''} onchange="filterChange('omit',this.checked?[...filters.omit,'${val}']:filters.omit.filter(x=>x!=='${val}'))">${label}</label>`).join('')}</div>
+ <p class="note">${t('Recherche sur les ingrédients déclarés de chaque variante. Exemples fictifs, sans validation des allergènes ni des contacts croisés.','Search checks the listed ingredients of each preparation. Sample data only. Allergens and cross-contact have not been verified.')}</p>
+ <div class="section-line"><h2 tabindex="-1" role="status" id="result-count"></h2><span></span></div><div class="trio" id="recipe-list"></div>
+ </section>`
+}
+
+
+function openRecipe(id='lentils',texture='regular',enrichment='base',qty=100){
+ recState={id,texture,enrichment:enrichment||'base',qty};go('recipe')
+}
+function setVariant(key,value){
+ recState[key]=value;paint();el('variant-'+key)?.focus({preventScroll:true})
+}
+function setQty(val){
+ const raw=String(val),valid=/^\d{1,5}$/.test(raw)&&Number(raw)>0;
+ el('quant-error').textContent=valid?'':t('Saisissez un nombre entier de 1 à 99 999.','Enter a whole number from 1 to 99,999.');
+ el('portion-qty').setAttribute('aria-invalid',String(!valid));
+ el('print-tech').disabled=!valid;
+ el('qty-output').hidden=!valid;
+ if(!valid)return;
+ recState.qty=Number(raw);
+ el('qty-output').innerHTML=quantityTable(variation(recState.id,recState.texture,recState.enrichment));
+}
+function showG(n){return n>=1000?num(n/1000,4)+' kg':num(n,2)+' g'}
+function quantityTable(v){
+ const q=recState.qty;
+ return `<div class="sheet-heading"><h2>${t('Ingrédients','Ingredients')}</h2><b>${num(q)} ${t(q===1?'portion':'portions',q===1?'serving':'servings')}</b></div>
+ <table><thead><tr><th>${t('Produit','Ingredient')}</th><th>${t('Net / part','Net / serving')}</th><th>${t('Net total','Net total')}</th><th>${t('Brut total','Gross total')}</th></tr></thead><tbody>${v.ingredients.map(([key,g])=>`<tr><th scope="row">${t(...ingredientNames[key].slice(0,2))}</th><td>${showG(g)}</td><td>${showG(g*q)}</td><td>${showG(g*q*(key==='carrot'?1.25:1))}</td></tr>`).join('')}</tbody></table>
+ <p class="note">${t('Poids servi indicatif','Illustrative served weight')} · ${showG(v.nutritional[0])} ${t('par personne','per diner')} · ${showG(v.nutritional[0]*q)} ${t('au total','in total')}. ${['lentils','veg'].includes(v.id)?t('Perte estimée au parage des carottes de 20 %.','Assumed carrot trimming loss of 20%.'):t('Pertes de préparation non renseignées.','Preparation losses have not been entered.')}</p>`;
+}
+function nutrientTable(v){
+ const labels=[t('Énergie (kcal)','Energy (kcal)'),t('Protéines (g)','Protein (g)'),t('Glucides (g)','Carbohydrate (g)'),t('Lipides (g)','Fat (g)')];
+ return `<h2>${t('Repères nutritionnels','Nutrition at a glance')}</h2>
+ <table><thead><tr><th>${t('Apport','Nutrient')}</th><th>100 g</th><th>${t('Portion','Serving')}</th>${v.id==='lentils'?`<th>${t('Repas','Meal')}</th>`:''}</tr></thead><tbody>${labels.map((label,i)=>`<tr><th scope="row">${label}</th><td>${num(100*v.nutritional[i+1]/v.nutritional[0])}</td><td>${num(v.nutritional[i+1])}</td>${v.id==='lentils'?`<td>${num(v.nutritional[i+1]+demoRecipes.soup.nutr[i+1]+demoRecipes.apple.nutr[i+1])}</td>`:''}</tr>`).join('')}</tbody></table>
+ <p class="note">${t('Exemple chiffré fictif, sans connexion à Ciqual. Micronutriments non renseignés.','Illustrative values only. No Ciqual connection. Micronutrients unavailable.')} ${v.id==='lentils'?t('Repas avec velouté de courge et pomme au four.','Meal includes squash soup and a baked apple.'):''}</p>`
+}
+function recipePage(){
+ const {id,texture,enrichment,qty}=recState;
+ const v=variation(id,texture,enrichment);
+ const name=t(...v.name), free=appState.plan==='free',hero=id==='lentils',preview=free&&!hero;
+ const title=textureLabels()[texture]+' · '+enrichLabels()[enrichment];
+ const milk=v.milk;
+ const extras=[milk?t('16 g de lait en poudre','16 g milk powder'):'',v.oil?t('12 g d’huile supplémentaires','12 g extra oil'):''].filter(Boolean).join(' + ');
+ const excludes=v.allergens.filter(a=>filters.omit.includes(a)).map(a=>allergenLabels()[a]);
+ return `<article class="wrap recipe-page">
+ <div class="rp-top no-print"><button class="textlink" onclick="go('recipes')">${icon('ArrowLeft',17)} ${t('Toutes les recettes','All recipes')}</button><button class="textlink" onclick="proPanel()">${icon('UserRound',17)}${free?t('Accès libre','Free access'):appState.plan==='personal'?t('Individuel','Individual'):t('Cuisine collective','Kitchen profile')}</button></div>
+ <div class="rp-intro"><figure class="rp-figure">${photo(id,name,'rp-photo')}${texture!=='regular'||enrichment!=='base'?`<figcaption>${t('Illustration de la version standard','Illustration of the standard recipe')}</figcaption>`:''}</figure><div class="rp-summary"><div class="kicker">${dishTypes()[v.type]} · ${t('Fiche d’exemple','Sample recipe')}</div>
+ <h1>${name}</h1><p class="rp-desc">${t(...v.text)}</p>
+ <div class="rp-meta"><span>${icon('Clock',17)} ${v.time} min</span><span>${icon('Leaf',17)}${v.allergens.some(a=>['milk','egg'].includes(a))?t('Végétarien','Vegetarian'):t('100 % végétal','Plant-based')}</span><span>${icon('Users',17)} ${t('Adultes','Adults')}</span></div>
+ ${hero?`<div class="rp-selects no-print"><label>${t('Texture','Texture')}<select id="variant-texture" onchange="setVariant('texture',this.value)">${makeOptions(textureLabels(),texture)}</select></label><label>${t('Enrichissement','Enrichment')}<select id="variant-enrichment" onchange="setVariant('enrichment',this.value)">${makeOptions(enrichLabels(),enrichment)}</select></label></div>`:''}
+ <div class="rp-print-label"><b>${title}</b></div>
+ <p class="rp-alert" role="status"><b>${t('Allergènes','Allergens')}</b> · ${v.allergens.length?v.allergens.map(x=>allergenLabels()[x]).join(', '):t('Aucun indiqué dans cet exemple','None listed in this example')} ${excludes.length?`<strong>${t('Cette variante contient un ingrédient exclu','This preparation contains an excluded ingredient')} · ${excludes.join(', ')}</strong>`:''}</p>
+ ${hero?`<div class="no-print"><button class="btn" onclick="openScenario()">${t('Préparer le service','Plan the service')} ${icon('ArrowRight',18)}</button><small class="rp-case">${t('Cas pratique distinct · 115 convives','Separate demo · 115 diners')}</small></div>`:''}
+ </div></div>
+ <p class="rp-notice">${icon('Info',18)} ${t('Données de démonstration. Vérifier les ingrédients, les contacts croisés et les textures avec les professionnels de l’établissement avant tout usage.','Demonstration only. Ingredients, cross-contact and textures require review by qualified staff before use.')}</p>
+ ${preview?`<div class="greenband"><div><h2>${t('Aperçu de la recette','Recipe preview')}</h2><p>${t('Essayez le profil individuel pour consulter la fiche complète.','Try the individual profile to see the complete sheet.')}</p></div><button class="btn" onclick="setPlan('personal')">${t('Essayer le profil individuel','Try individual access')}${icon('ArrowRight')}</button></div>`:`
+ <div class="rp-toolbar no-print">${free?`<div><b>${t('Recette en accès libre','Free recipe')}</b><p>${t('Référence pour 100 convives','Reference quantities for 100 diners')}</p></div><button class="btn secondary" onclick="setPlan('personal')">${icon('SlidersHorizontal',17)} ${t('Adapter les quantités','Scale quantities')}</button>`:`<label class="qtylabel">${t('Convives','Diners')}<input id="portion-qty" type="number" step="1" min="1" max="99999" inputmode="numeric" aria-describedby="quant-error" value="${qty}" oninput="setQty(this.value)"></label><div class="qtyshort">${[1,100,115].map(n=>`<button onclick="el('portion-qty').value=${n};setQty(${n})">${n}</button>`).join('')}</div><button class="btn secondary" id="print-tech" onclick="window.print()">${icon('Printer',17)}${t('Imprimer / PDF','Print / PDF')}</button>`}</div>
+ <div id="quant-error" role="alert"></div>
+ ${extras?`<div class="rp-added" role="status"><b>${t('Ajout par portion','Per serving addition')} · ${extras}</b><br>${t('Écart à texture identique','Change for the same texture')} · +${num(v.nutritional[2]-v.nutr[2])} g ${t('de protéines','protein')} · +${num(v.nutritional[1]-v.nutr[1])} kcal.</div>`:''}
+ <div class="rp-columns"><div><div id="qty-output">${quantityTable(v)}</div><div class="nutrition">${nutrientTable(v)}</div></div>
+ <div><h2>${t('Préparation','Preparation')}</h2>
+ ${v.steps.map(([fr,en,detailFr,detailEn],i)=>`<div class="rp-step"><span>0${i+1}</span><div><b>${t(fr,en)}</b><p>${t(detailFr,detailEn)}</p></div></div>`).join('')}
+ ${texture!=='regular'?`<p class="rp-alert">${t('Adaptation de texture à valider sur site. Cette fiche présente la méthode de base uniquement.','Texture adaptation requires on-site validation. This sheet shows the base method only.')}</p>`:''}
+ <div class="rp-tips"><h3>${icon('ChefHat',25)} ${t('L’astuce du chef','Chef’s tip')}</h3><p>${t(...v.tips)}</p></div>
+ <p class="note">${t('Préparation','Preparation')} · ${v.prep} min &nbsp; ${t('Cuisson','Cooking')} · ${v.time-v.prep} min</p>
+ <p class="note">${t('Coût indicatif par portion','Sample cost per serving')} · ${new Intl.NumberFormat(t('fr-FR','en-IE'),{currency:'EUR',style:'currency'}).format(v.cost+16*milk*.0097+12*v.oil*.0139)}</p></div>
+ </div>`}
+ <div class="rp-next no-print"><button class="textlink" onclick="go('training')">${t('Explorer les formations','Explore training')} ${icon('ArrowRight',17)}</button></div>
+ </article>`
+}
+function openScenario(){
+ panel(t('Déjeuner pour 115 convives','Lunch for 115 diners'),`<p>${t('Cet exemple de cuisine collective comprend 90 portions normales, 10 hachées et 15 mixées. Sur les 115 portions, 20 sont enrichies avec du lait en poudre.','This kitchen example includes 90 regular, 10 minced and 15 puréed portions. Of the 115 portions, 20 are enriched with milk powder.')}</p>
+ <p class="rp-alert">${t('Allergène · Lait. Ce cas pratique ne reprend pas vos filtres ni vos quantités personnelles.','Allergen · Milk. This separate example does not use your search filters or personal quantities.')}</p>
+ <button class="btn" onclick="setPlan('kitchen')">${t('Ouvrir la simulation','Open simulation')} ${icon('ArrowRight',17)}</button>`)
+}
+
+
+// This demonstration runs entirely in memory. Ingredient quantities and inventory use grams.
+// Pack prices are integer cents. Only orders for the main dish are estimated.
+const svcIngredients = [
+  // French, English, edible g, usable %, stock g, confirmed g, pack g, pack cents
+  ['Carottes', 'Carrots', 80, 80, 3600, 1000, 2500, 425],
+  ['Lentilles vertes sèches', 'Dry green lentils', 30, 100, 950, 500, 1000, 380],
+  ['Huile d’olive', 'Olive oil', 5, 100, 300, 0, 500, 695],
+  ['Persil frais', 'Fresh parsley', 2, 100, 80, 0, 100, 125],
+  ['Jus de citron', 'Lemon juice', 3, 100, 100, 0, 250, 195],
+  ['Lait en poudre', 'Milk powder', 16, 100, 120, 0, 500, 485]
+];
+const svcGroups = () => [t('Normale','Regular'), t('Hachée','Minced'), t('Mixée','Puréed')];
+const svcDish = () => t('Lentilles vertes et carottes rôties','Green lentils and roasted carrots');
+const svcGrams = n => num(n, 3) + ' g';
+const svcMilkProtein = 34; // Illustrative grams per 100 g of milk powder.
+const svcMilkWeight = svcIngredients[5][2];
+const svcPrice = cents => new Intl.NumberFormat(appState.lang === 'fr' ? 'fr-FR' : 'en-IE',
+  {style:'currency', currency:'EUR'}).format(cents / 100);
+let svc;
+function resetService() {
+  svc = {total:'115', minced:'10', puree:'15', enriched:['10','5','5'],
+    supply:svcIngredients.map(row => ({stock:String(row[4]), delivery:String(row[5]), packs:null}))};
+}
+resetService();
+
+function svcCount(input, max=99999) {
+  if(!/^\d+$/.test(String(input)) || Number(input)>max) return null;
+  return Number(input);
+}
+function svcCalculation() {
+  const total = svcCount(svc.total), minced = svcCount(svc.minced), puree = svcCount(svc.puree);
+  const add = svc.enriched.map(v=>svcCount(v));
+  const regular = [total,minced,puree].includes(null) ? null : total - minced - puree;
+  const counts = [regular,minced,puree];
+  if(!total || counts.includes(null) || add.includes(null)) return {regular,error:t(
+    'Saisissez des nombres entiers de 0 à 99 999, avec au moins un convive.',
+    'Enter whole numbers from 0 to 99,999, with at least one diner.')};
+  if(regular<0) return {regular,error:t('Le nombre de portions hachées et mixées dépasse l’effectif.',
+    'Minced and puréed portions exceed the total number of diners.')};
+  const excess = counts.findIndex((count,i)=>add[i]>count);
+  if(excess!==-1) return {regular,error:t(
+    'Le nombre de portions enrichies dépasse le total de la ligne « '+svcGroups()[excess]+' ».',
+    'Enriched portions exceed the total in the “'+svcGroups()[excess]+'” row.')};
+  const enriched = add.reduce((a,b)=>a+b,0);
+  const lines = svcIngredients.map(([fr,en,weight,yieldPct],i)=>{
+    const milk = i===5, portions = milk ? enriched : total;
+    const net = weight * portions;
+    return {i,name:t(fr,en),milk,weight,portions,yieldPct,net,gross:net*100/yieldPct};
+  }).filter(row=>row.portions>0);
+  return {total,counts,add,regular,enriched,lines};
+}
+function svcPurchase(line) {
+  const {i,gross} = line, entry = svc.supply[i];
+  const stock = svcCount(entry.stock,99999999), delivery = svcCount(entry.delivery,99999999);
+  const pack = svcIngredients[i][6], price = svcIngredients[i][7];
+  if(stock===null || delivery===null) return {pack,price,error:true};
+  const shortage = Math.max(gross-stock-delivery,0);
+  const suggested = Math.ceil(shortage/pack);
+  const packs = entry.packs===null ? suggested : svcCount(entry.packs);
+  return {pack,price,shortage,suggested,packs,error:packs===null,
+    missing:Math.max(shortage-packs*pack,0), cost:packs*price};
+}
+function svcInput(key,value,label,max=99999) {
+  const safe = svcCount(value,max);
+  return `<input type="number" min="${key==='total'?1:0}" max="${max}" step="1" inputmode="numeric"
+    data-svc="${key}" value="${safe===null?'':safe}" aria-label="${label}" autocomplete="off">`;
+}
+function svcHeading(back,backTitle,eyebrow,title,body,print) {
+  return `<div class="svc-top svc-hide-print"><button class="textlink" data-goto="${back}">${icon('ArrowLeft',17)} ${backTitle}</button>
+    <button class="textlink" data-svc-print>${icon('Printer',18)} ${print}</button></div>
+    <div class="svc-masthead">Le Référentiel Végétal</div>
+    <div class="eyebrow">${eyebrow}</div><h1>${title}</h1><p class="svc-desc">${body}</p>`;
+}
+function svcReset(label) {
+  return `<button type="button" class="textlink svc-hide-print" data-svc-reset>${icon('RotateCcw',15)} ${label}</button>`;
+}
+function svcNext(to,label) {
+  return `<button class="btn svc-hide-print" data-goto="${to}">${label} ${icon('ArrowRight',18)}</button>`;
+}
+const svcWarning = message => `<div class="svc-warn">${icon('TriangleAlert',18)}<span>${message}</span></div>`;
+const svcMilk = () => t('Plat principal · Lait dans les portions enrichies uniquement.','Main course · Milk in the enriched portions only.');
+const svcDisclaimer = () => t('Données fictives. Recette et textures à valider avant toute utilisation en cuisine.',
+  'Sample data. Recipe and textures require validation before kitchen use.');
+
+function svcService() {
+  const groups = svcGroups();
+  return svcHeading('recipe', t('Retour à la recette','Back to recipe'),
+    t('Fiche technique · Exemple','Technical sheet · Sample'), t('Préparer le service','Plan the service'),svcDish(),
+    t('Imprimer la fiche','Print sheet')) + `
+    <div class="svc-plan">
+      <div>
+        <div class="svc-head"><h2>${t('Répartition des portions','Portion breakdown')}</h2>
+        ${svcReset(t('Réinitialiser','Reset'))}</div>
+        <label class="svc-total">${t('Nombre de convives','Number of diners')}
+          ${svcInput('total',svc.total,t('Nombre de convives','Number of diners'))}</label>
+        <div class="svc-grid svc-grid-label"><span>${t('Texture','Texture')}</span><span>${t('Portions','Portions')}</span><span>${t('Dont enrichies','Of which enriched')}</span></div>
+        ${groups.map((name,i)=>`<div class="svc-grid"><span>${name}</span>
+          ${i?svcInput(i===1?'minced':'puree',i===1?svc.minced:svc.puree,t('Portions','Portions')+' · '+name):'<output id="svc-regular"></output>'}
+          ${svcInput('enriched-'+i,svc.enriched[i],t('Dont enrichies','Of which enriched')+' · '+name)}</div>`).join('')}
+        <p class="svc-note">${t('Le nombre de portions normales se calcule automatiquement. Les portions enrichies sont comprises dans chaque ligne. La répartition proposée est fictive.',
+        'Regular portions are calculated automatically. Enriched portions are included in each row. The initial split is illustrative.')}</p>
+      </div>
+      <aside><div class="eyebrow">${t('Déjeuner · Plat principal','Lunch · Main course')}</div>
+        <div id="svc-breakdown" aria-live="polite"></div>
+        <div class="svc-hide-print">${svcNext('menu',t('Voir le menu','View menu'))}</div>
+      </aside>
+    </div>
+    <div id="svc-sheet"></div><p class="svc-disclaimer">${svcDisclaimer()}</p>`;
+}
+function svcRefreshSheet() {
+  const c = svcCalculation();
+  document.getElementById('svc-regular').textContent = c.regular===null || c.regular<0 ? '—' : num(c.regular);
+  const summary = document.getElementById('svc-breakdown'), sheet = document.getElementById('svc-sheet');
+  document.querySelectorAll('.svc [data-goto="menu"],.svc [data-svc-print]').forEach(el=>el.disabled=!!c.error);
+  if(c.error) {summary.innerHTML=svcWarning(c.error);sheet.innerHTML='';return;}
+  summary.innerHTML = `<h2>${num(c.total)} ${t('portions','portions')}</h2>
+    <p>${num(c.total-c.enriched)} ${t('sans enrichissement','standard')} · ${num(c.enriched)} ${t('avec enrichissement','enriched')}</p>
+    ${c.enriched?`<div class="svc-callout"><b>${t('Enrichissement protéique','Protein enrichment')}</b>
+    <p>${num(c.enriched)} × ${svcGrams(svcMilkWeight)} = ${svcGrams(svcMilkWeight*c.enriched)} ${t('de lait en poudre','of milk powder')}</p>
+    <p>${t('Apport supplémentaire estimé','Illustrative increase')} +${num(svcMilkWeight*svcMilkProtein/100)} g ${t('de protéines par portion enrichie, sur la base de '+svcMilkProtein+' g pour 100 g de poudre.','protein per enriched serving, assuming '+svcMilkProtein+' g per 100 g of powder.')}</p>
+    <b>${t('Allergène · Lait','Allergen · Milk')}</b></div>`:''}`;
+  sheet.innerHTML = `<div class="svc-head"><h2>${t('Quantités à préparer','Preparation quantities')}</h2>
+    <span>${num(c.total)} ${t('convives','diners')}</span></div>
+    <table><thead><tr><th>${t('Ingrédient','Ingredient')}</th><th>${t('Net / part','Net / portion')}</th><th>${t('Net total','Net total')}</th><th>${t('Brut total','Gross total')}</th></tr></thead>
+    <tbody>${c.lines.map(l=>`<tr><th scope="row">${l.name}${l.milk?`<small>${t('Uniquement pour','Only for')} ${num(l.portions)} ${t('portions enrichies','enriched servings')}</small>`:''}</th>
+    <td>${svcGrams(l.weight)}</td><td>${svcGrams(l.net)}</td><td>${svcGrams(l.gross)}</td></tr>`).join('')}</tbody></table>
+    <p class="svc-note">${t('Poids avant cuisson. Hypothèse de 20 % de perte à l’épluchage des carottes. Les autres ingrédients sont prêts à l’emploi.',
+    'Weights before cooking. Assumes 20% carrot trimming loss and no trimming loss for other ingredients.')}</p>
+    ${svcKitchen(c)}`;
+}
+function svcKitchen(c) {
+  // Assumptions for this sample dish only. Never pool spare capacity across batches.
+  const capacity = 3200, standardWeight = 160, enrichedWeight = standardWeight + svcMilkWeight;
+  const standardLimit = Math.floor(capacity / standardWeight);
+  const enrichedLimit = Math.floor(capacity / enrichedWeight);
+  const batches = svcGroups().map((name,i) => ({
+    name, standard: Math.ceil((c.counts[i] - c.add[i]) / standardLimit),
+    enriched: Math.ceil(c.add[i] / enrichedLimit)
+  }));
+  const total = batches.reduce((sum,r)=>sum+r.standard+r.enriched,0);
+  return `<section class="svc-kitchen">
+    <div class="svc-head"><h2>${t('En cuisine','In the kitchen')}</h2>
+      <b>${num(total)} ${t(total===1?'bac GN':'bacs GN',total===1?'GN tray':'GN trays')}</b></div>
+    <div class="svc-kitchen-split">
+      <div><p><b>${t('Commis','Junior chef')}</b> · ${t('Éplucher et tailler les carottes, puis ciseler le persil.',
+        'Peel and cut the carrots, then chop the parsley.')}</p>
+        <p><b>Chef</b> · ${t('Cuire les lentilles, rôtir les carottes et séparer les lots par texture et enrichissement.',
+        'Cook the lentils, roast the carrots and separate batches by texture and enrichment.')}</p></div>
+      <table aria-label="${t('Nombre de bacs GN par lot','GN trays per batch')}">
+        <thead><tr><th>${t('Texture','Texture')}</th><th>${t('Sans enrichissement','Standard')}</th><th>${t('Avec enrichissement','Enriched')}</th></tr></thead>
+        <tbody>${batches.map(r=>`<tr><th scope="row">${r.name}</th><td>${num(r.standard)}</td><td>${num(r.enriched)}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <p class="svc-note">${t('Hypothèse à valider · ','Sample assumptions to verify · ')}${svcGrams(capacity)}
+      ${t('utiles par bac, soit','usable per tray, holding')} ${standardLimit} ${t('portions cuites de','cooked portions of')} ${svcGrams(standardWeight)}
+      ${t('ou','or')} ${enrichedLimit} ${t('portions enrichies de','enriched portions of')} ${svcGrams(enrichedWeight)}.
+      ${t('Chaque lot occupe ses propres bacs.','Each batch uses separate trays.')}</p>
+  </section>`;
+}
+function svcCaption(c) {
+  return `<div class="svc-counts">${svcGroups().map((name,i)=>`<span>${name} <b>${num(c.counts[i])}</b></span>`).join('')}
+    <span>${t('Dont enrichies','Of which enriched')} <b>${num(c.enriched)}</b> (${c.add.map(n=>num(n)).join(' + ')})</span></div>`;
+}
+function svcMenu(c) {
+  const menu = [['soup',t('Entrée','Starter'),t('Velouté de courge','Squash soup')],
+    ['lentils',t('Plat','Main course'),svcDish()],['apple',t('Dessert','Dessert'),t('Pommes au four','Baked apples')]];
+  return svcHeading('service',t('Modifier les portions','Edit portions'),t('Déjeuner · Exemple','Lunch · Sample'),
+    t('Menu du jour','Today’s menu'),num(c.total)+' '+t('convives','diners'),t('Imprimer le menu','Print menu')) +
+    `<div class="svc-menu-list">${menu.map(([pic,course,dish])=>`<div>${photo(pic,dish,'svc-menu-img')}<div><div class="eyebrow">${course}</div>
+      <h2>${dish}</h2></div></div>`).join('')}</div>
+      <div class="svc-head"><h3>${t('Répartition du plat principal','Main course breakdown')}</h3>${svcCaption(c)}</div>
+      <p class="svc-note">${c.enriched?svcMilk()+' ':''}${t('Liste des allergènes du menu à vérifier.','Menu allergen information requires verification.')}</p>
+      <div class="svc-actions"><p class="svc-disclaimer">${svcDisclaimer()}</p>${svcNext('order',t('Vérifier le stock','Check stock'))}</div>`;
+}
+
+function svcOrder(c) {
+  return svcHeading('menu',t('Retour au menu','Back to menu'),t('Approvisionnement · Exemple','Purchasing · Sample'),
+    t('Stock et commande','Stock and orders'),svcDish()+' · '+num(c.total)+' '+t('portions','portions'),t('Imprimer le brouillon','Print draft')) +
+    svcCaption(c) + `<div class="svc-head"><h2>${t('Besoins du plat principal','Main course requirements')}</h2>
+      ${svcReset(t('Rétablir l’exemple','Restore sample'))}</div>
+    <p class="svc-note">${t('Saisissez le stock utilisable et les livraisons confirmées en grammes. La perte à l’épluchage est déjà incluse dans le besoin brut.',
+      'Enter usable stock and confirmed deliveries in grams. Gross requirements already include trimming loss.')}</p>
+    <div class="svc-stock">
+      <div class="svc-stock-row svc-stock-heading">${svcLabels().map(label=>`<span>${label}</span>`).join('')}</div>
+      ${c.lines.map(l=>{
+        const i=l.i, entry=svc.supply[i], calc=svcPurchase(l), labels=svcLabels();
+        return `<div class="svc-stock-row" data-line="${i}">
+          <b>${l.name}<small>${svcGrams(calc.pack)} · ${svcPrice(calc.price)} ${t('HT / colis','ex VAT / pack')}</small></b>
+          <span data-label="${labels[1]}">${svcGrams(l.gross)}</span>
+          <label data-label="${labels[2]}">${svcInput('stock-'+i,entry.stock,labels[2]+' · '+l.name,99999999)}</label>
+          <label data-label="${labels[3]}">${svcInput('delivery-'+i,entry.delivery,labels[3]+' · '+l.name,99999999)}</label>
+          <span data-label="${labels[4]}"><span data-shortage></span></span>
+          <label data-label="${labels[5]}">${svcInput('packs-'+i,entry.packs??calc.suggested,labels[5]+' · '+l.name)}</label>
+          <span data-label="${labels[6]}"><b data-cost></b></span>
+          <div class="svc-row-warning" id="svc-warning-${i}" role="status" aria-live="polite" aria-atomic="true"></div></div>`;
+      }).join('')}
+    </div><p class="svc-note">${t('Le nombre de colis est arrondi au supérieur. Modifiez-le pour ajuster le brouillon. Toute modification du stock relance le calcul de la ligne.',
+    'Pack counts round up. Edit them to adjust the draft. Changing stock or deliveries resets the pack count for that row.')}</p>
+    <aside class="svc-draft"><div><div class="eyebrow">${icon('LockKeyhole',16)} ${t('Brouillon · Envoi désactivé','Draft · Sending disabled')}</div>
+      <p>${t('Un seul fournisseur fictif. Tarifs indicatifs hors taxes.','One sample supplier. Illustrative prices exclude VAT.')}</p></div>
+      <div aria-live="polite" id="svc-order-total"></div></aside>
+    <div class="svc-actions"><p class="svc-disclaimer">${svcDisclaimer()}</p>${svcNext('training',t('Découvrir les formations','Explore training'))}</div>`;
+}
+function svcLabels() {
+  return [t('Ingrédient','Ingredient'),t('Besoin brut','Gross need'),t('Stock (g)','Stock (g)'),t('Livraison (g)','Delivery (g)'),t('Manque','Shortfall'),t('Colis','Packs'),t('Total HT','Ex VAT')];
+}
+function svcRefreshOrder() {
+  let cost=0,packs=0,invalid=false;
+  svcCalculation().lines.forEach(l=>{
+    const row=document.querySelector('.svc [data-line="'+l.i+'"]'), calc=svcPurchase(l);
+    const packInput=row.querySelector('[data-svc="packs-'+l.i+'"]');
+    if(svc.supply[l.i].packs===null) packInput.value=calc.suggested??'';
+    packInput.disabled=calc.shortage===undefined;
+    row.querySelector('[data-shortage]').textContent=calc.shortage===undefined?'—':svcGrams(calc.shortage);
+    row.querySelector('[data-cost]').textContent=calc.error?'—':svcPrice(calc.cost);
+    const warning=row.querySelector('.svc-row-warning');
+    const message=calc.error?
+      t('Vérifiez les quantités. Saisissez des nombres entiers positifs ou nuls.',
+        'Check quantities. Enter non-negative whole numbers.'):
+      calc.missing?t('Quantité manquante après commande','Still needed after ordering')+' · '+svcGrams(calc.missing):'';
+    row.querySelectorAll('input').forEach(input=>{
+      const invalid=!input.disabled && svcCount(input.value,Number(input.max))===null;
+      if(invalid) input.setAttribute('aria-invalid','true');
+      else input.removeAttribute('aria-invalid');
+      if(invalid || (!calc.error && calc.missing && input===packInput)) input.setAttribute('aria-describedby',warning.id);
+      else input.removeAttribute('aria-describedby');
+    });
+    if(warning.dataset.message!==message) {
+      warning.dataset.message=message;
+      warning.innerHTML=message?svcWarning(l.name+' · '+message):'';
+    }
+    if(calc.error) invalid=true;
+    else {cost+=calc.cost;packs+=calc.packs;}
+  });
+  document.getElementById('svc-order-total').innerHTML=invalid?svcWarning(t('Corrigez les quantités.','Please correct the quantities.')):
+    `<h2>${svcPrice(cost)} <small>${t('HT','ex VAT')}</small></h2><span>${num(packs)} ${t('colis',packs===1?'pack':'packs')}</span>`;
+  document.querySelector('.svc [data-svc-print]').disabled=invalid;
+}
+function servicePage(step) {
+  const c=svcCalculation();
+  if(c.error) step='service';
+  const html=step==='order'?svcOrder(c):step==='menu'?svcMenu(c):svcService();
+  return `<section class="wrap svc svc-${step}" data-svc-step="${step}">${html}</section>`;
+}
+function bindService() {
+  const root=document.querySelector('[data-svc-step]');
+  if(!root) return;
+  const step=root.dataset.svcStep;
+  root.querySelectorAll('[data-goto]').forEach(btn=>btn.onclick=()=>btn.dataset.goto==='recipe'?openRecipe('lentils'):go(btn.dataset.goto));
+  root.querySelector('[data-svc-print]').onclick=()=>window.print();
+  const reset=root.querySelector('[data-svc-reset]');
+  if(reset) reset.onclick=()=>{
+    if(step==='order') svc.supply=svcIngredients.map(r=>({stock:String(r[4]),delivery:String(r[5]),packs:null}));
+    else resetService();
+    paint();
+  };
+  const refresh=step==='order'?svcRefreshOrder:step==='service'?svcRefreshSheet:null;
+  root.querySelectorAll('[data-svc]').forEach(input=>input.oninput=()=>{
+    const [key,index]=input.dataset.svc.split('-');
+    if(step==='service') {
+      if(key==='enriched') svc.enriched[index]=input.value;
+      else svc[key]=input.value;
+      svc.supply.forEach(row=>row.packs=null);
+    } else {
+      const row=svc.supply[index];
+      row[key]=input.value;
+      if(key!=='packs') row.packs=null;
+    }
+    refresh();
+  });
+  if(refresh) refresh();
+}
+
+// All interactions are local. No addresses, bookings or progress leave this view.
+const trn = { audience: 0, course: 0, stage: 0, answer: null, guide: '', enquiry: false, drafts: {} };
+
+function trnCourses() {
+  return [
+    {
+      title: t('Cuisiner végétal pour 100 convives', 'Plant-based cooking for 100'),
+      description: t('Des premières pesées au dressage, préparez des lentilles et des carottes rôties avec votre brigade.', 'From the first weigh-in to plating, prepare lentils and roast carrots with your kitchen team.'),
+      audience: [1, 3], image: 'chef', format: t('Atelier sur site et cours en ligne', 'On-site workshop and online course'),
+      topics: [
+        t('Adapter les quantités à l’effectif et distinguer les poids bruts et nets.', 'Scale quantities for the group and distinguish gross from net weight.'),
+        t('Répartir le travail entre le commis et le chef pendant la préparation.', 'Divide preparation tasks between the junior chef and the head chef.'),
+        t('Dresser une assiette témoin et vérifier les portions avant le service.', 'Plate a sample dish and check portion sizes before service.')
+      ]
+    },
+    {
+      title: t('Textures, dressage et plaisir de manger', 'Texture, plating and enjoyment of food'),
+      description: t('Réunissez soignants et cuisiniers autour de la présentation d’un même plat en plusieurs textures.', 'Bring care and kitchen teams together to explore how to present a dish in different textures.'),
+      audience: [2, 1], image: 'soup', format: t('Atelier pluridisciplinaire sur site', 'Joint on-site workshop'),
+      topics: [
+        t('Partager les consignes de texture validées par l’établissement.', 'Share the texture instructions validated by the institution.'),
+        t('Distinguer les composants du plat au dressage.', 'Keep each component of the dish distinct on the plate.'),
+        t('Organiser les retours de l’équipe de soins après le repas.', 'Organise feedback from the care team after the meal.')
+      ]
+    },
+    {
+      title: t('Enrichissement et suivi des repas', 'Enrichment and meal monitoring'),
+      description: t('Comparez deux versions d’une recette et organisez les échanges entre la cuisine et le service de soins.', 'Compare two versions of a recipe and organise communication between the kitchen and the care team.'),
+      audience: [2, 1, 3], image: 'lentils', format: t('Atelier pluridisciplinaire sur site', 'Joint on-site workshop'),
+      topics: [
+        t('Comparer un plat et sa version enrichie à texture identique.', 'Compare a dish with an enriched version of the same texture.'),
+        t('Repérer les allergènes introduits par les ingrédients ajoutés.', 'Identify allergens introduced by added ingredients.'),
+        t('Définir ensemble les informations utiles au suivi des repas.', 'Agree what information to share when reviewing meals.')
+      ]
+    },
+    {
+      title: t('Menus de saison et achats sur 20 jours', 'Seasonal menus and purchasing over 20 days'),
+      description: t('Rapprochez le cycle des menus, les commandes et les retours d’assiettes de votre établissement.', 'Review your site’s menu cycle alongside purchasing and plate waste.'),
+      audience: [3, 1], image: 'veg', format: t('Accompagnement sur site', 'On-site consulting'),
+      topics: [
+        t('Composer une trame de menus en tenant compte des jours de service.', 'Build a menu cycle around the days you serve meals.'),
+        t('Comparer les conditionnements et les quantités à préparer.', 'Compare pack sizes with the quantities needed for production.'),
+        t('Utiliser les pesées des restes pour ajuster la production suivante.', 'Use measured waste to adjust the next production run.')
+      ]
+    }
+  ];
+}
+
+function trnAudiences() {
+  return [t('Toutes les équipes', 'All teams'), t('Cuisine', 'Kitchen'), t('Soins', 'Care'), t('Direction', 'Management')];
+}
+
+function trnBack(route, label) {
+  return `<button type="button" class="textlink train-back" data-trn-go="${route}">${icon('ArrowLeft', 16)} ${label}</button>`;
+}
+
+function trnCatalogue() {
+  const courses = trnCourses(), audiences = trnAudiences();
+  const available = courses.map((course, i) => ({ ...course, i }))
+    .filter(course => !trn.audience || course.audience.includes(trn.audience));
+  const [featured, ...more] = available;
+  return `<div class="wrap train-catalogue">
+    <div class="train-intro"><p class="eyebrow">${t('Formations et conseil', 'Training and consulting')}</p>
+      <h1>${t('Se former en équipe', 'Learn as a team')}</h1>
+      <p class="train-lead">${t('Des ateliers en cuisine, des cours en ligne et un accompagnement sur site pour les équipes de cuisine, de soins et de direction.', 'Practical workshops, online courses and on-site support for kitchen, care and management teams.')}</p>
+    </div>
+    <div class="train-filters" role="group" aria-label="${t('Équipe', 'Team')}">${audiences.map((audience, i) =>
+      `<button type="button" data-trn-audience="${i}" aria-pressed="${i === trn.audience}">${audience}</button>`).join('')}
+      <span role="status">${available.length} ${t('programmes', 'programmes')}</span>
+    </div>
+    <article class="train-feature">
+      ${photo(featured.image, '', 'train-feature-img')}
+      <div><p class="eyebrow">${featured.format}</p>
+        <h2>${featured.title}</h2><p>${featured.description}</p>
+        <div class="train-actions"><button type="button" class="btn" data-trn-course="${featured.i}">${t('Voir le programme', 'View programme')} ${icon('ArrowRight',18)}</button>
+          ${featured.i === 0 ? `<button type="button" class="textlink" data-trn-start>${t('Leçon gratuite', 'Free lesson')} ${icon('BookOpen',17)}</button>` : ''}
+        </div>
+      </div>
+    </article>
+    <div class="train-list">${more.map(course => `<button type="button" data-trn-course="${course.i}" class="train-row">
+      ${photo(course.image, '', 'train-thumb')}<span><span class="train-row-title">${course.title}</span>
+      <span class="train-meta">${course.format} · ${course.audience.map(n => audiences[n]).join(', ')}</span></span>${icon('ArrowRight',23)}
+    </button>`).join('')}</div>
+    <p class="train-note">${t('Catalogue de démonstration. Les sujets cliniques nécessitent l’intervention de professionnels qualifiés.', 'Sample catalogue. Clinical topics require qualified professionals.')}</p>
+  </div>`;
+}
+
+function trnProgramme() {
+  const course = trnCourses()[trn.course];
+  const audiences = trnAudiences();
+  return `<div class="wrap">
+    ${trnBack('training', t('Toutes les formations', 'All programmes'))}
+    <div class="train-detail">
+      <article>
+        <p class="eyebrow">${course.format}</p><h1>${course.title}</h1>
+        <p class="train-lead">${course.description}</p>
+        <p class="train-meta">${icon('Users',17)} ${course.audience.map(n => audiences[n]).join(' · ')}</p>
+        ${photo(course.image, '', 'train-banner')}
+        <h2>${t('Au programme', 'What you’ll learn')}</h2>
+        <ol class="train-topics">${course.topics.map(topic => `<li>${topic}</li>`).join('')}</ol>
+        ${trn.course === 0 ? `<button type="button" class="btn" data-trn-start>${t('Essayer la leçon gratuite', 'Try the free lesson')} ${icon('ArrowRight',18)}</button>` : ''}
+        ${[1,2].includes(trn.course) ? `<p class="train-note">${t('Les contenus cliniques nécessitent la validation de professionnels qualifiés selon les protocoles de votre établissement.', 'Clinical content requires qualified review under your institution’s protocols.')}</p>` : ''}
+      </article>
+      <aside class="train-panel">
+        <p class="eyebrow">${t('Dans votre établissement', 'At your institution')}</p>
+        <h2>${t('Organiser une session', 'Arrange a session')}</h2>
+        ${trn.enquiry ? `<div role="status" tabindex="-1" data-trn-focus><h3>${t('Demande simulée', 'Enquiry simulated')}</h3>
+          <p>${t('Aucun message envoyé et aucune date réservée.', 'No message was sent and no date was booked.')}</p>
+          <button type="button" class="textlink" data-trn-again>${t('Nouvelle simulation', 'Try again')} ${icon('ArrowRight',16)}</button></div>`
+        : `<p>${t('Durée et tarif sur devis, selon les besoins de vos équipes. Les formations sont vendues séparément de l’abonnement aux recettes.', 'Duration and pricing depend on your team’s needs. Training is sold separately from recipe subscriptions.')}</p>
+        <form data-trn-enquiry>
+          <label>${t('Établissement', 'Institution')}<select>${[t('École', 'School'),t('Hôpital', 'Hospital'),t('EHPAD', 'Care home'),t('Cuisine centrale', 'Central kitchen'),t('Autre', 'Other')].map(v => `<option>${v}</option>`).join('')}</select></label>
+          <label>${t('Public', 'Audience')}<select>${[t('Plusieurs équipes', 'Several teams'), ...course.audience.map(n => audiences[n])].map(v => `<option>${v}</option>`).join('')}</select></label>
+          <label>${t('Nombre de participants', 'Participants')}<input type="number" min="1" step="1" required value="12"></label>
+          <label>${t('Date souhaitée', 'Preferred date')}<span class="trn-date"><span aria-hidden="true" class="trn-date-label"></span><input type="date" min="${new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Paris'}).format(new Date())}"></span></label>
+          <button class="btn" type="submit">${t('Simuler la demande', 'Simulate enquiry')} ${icon('ArrowRight',17)}</button>
+          <small>${t('Démonstration locale. Aucun envoi ni réservation.', 'Local demo. Nothing will be sent or booked.')}</small>
+        </form>`}
+      </aside>
+    </div>
+  </div>`;
+}
+
+function trnFeedback() {
+  if (trn.answer === null) return t('Choisissez une réponse.', 'Select an answer.');
+  return trn.answer === 1
+    ? t('Exact ! 115 × 80 g = 9 200 g, soit 9,2 kg de carottes nettes.', 'Correct! 115 × 80 g = 9,200 g, or 9.2 kg of trimmed carrots.')
+    : t('Essayez à nouveau. Multipliez 115 par 80, puis divisez par 1 000 pour obtenir des kilos.', 'Try again. Multiply 115 by 80 and divide by 1,000 to get kilograms.');
+}
+
+function trnLesson() {
+  const stages = [
+    [t('Préparer les pesées', 'Weigh the ingredients'), 'veg',
+      t('Dans cet exemple, prévoyez 80 g de carottes nettes par convive. Pour 100 personnes, le commis pèse 8 kg après épluchage et parage.', 'In this example, allow 80 g of trimmed carrots per person. For 100 people, the junior chef weighs out 8 kg after peeling and trimming.'),
+      t('Posez le bac vide sur la balance et faites la tare avant de peser les légumes.', 'Set the empty tray on the scale and tare it before weighing the vegetables.')],
+    [t('Rôtir les carottes', 'Roast the carrots'), 'chef',
+      t('Le commis coupe les carottes en morceaux de taille régulière. Le chef les répartit en une seule couche sur les plaques et surveille la coloration.', 'The junior chef cuts the carrots into even pieces. The chef spreads them in a single layer on trays and checks the colour as they roast.'),
+      t('Si les carottes rendent trop d’eau, répartissez-les sur une plaque supplémentaire.', 'If the carrots release too much moisture, divide them across an extra tray.')],
+    [t('Dresser une assiette témoin', 'Plate a sample serving'), 'lentils',
+      t('Le chef dispose les lentilles, puis ajoute les carottes rôties. L’équipe vérifie la portion servie à partir du poids réellement obtenu après cuisson.', 'The chef plates the lentils and adds the roasted carrots. The team checks the portion size against the actual cooked weight.'),
+      t('Le poids net avant cuisson et le poids servi sont deux repères différents. Notez les deux sur la fiche.', 'The trimmed raw weight and the served weight are different measurements. Record both on the sheet.')]
+  ];
+  const step = stages[trn.stage], quiz = !step;
+  const answers = ['8 kg', t('9,2 kg', '9.2 kg'), t('11,5 kg', '11.5 kg')];
+  return `<div class="wrap">
+    ${trnBack('programme', t('Retour au programme', 'Back to programme'))}
+    <p class="eyebrow">${t('Leçon gratuite · Cuisiner végétal pour 100', 'Free lesson · Plant-based cooking for 100')}</p>
+    <h1>${t('Lentilles et carottes rôties', 'Lentils and roast carrots')}</h1>
+    <div class="train-lesson">
+      <nav aria-label="${t('Étapes de la leçon', 'Lesson steps')}">
+        ${[...stages.map(stage => stage[0]), t('Quiz', 'Quiz')].map((label,i) => `<button type="button" data-trn-step="${i}" ${trn.stage === i ? 'aria-current="step"' : ''}><span>0${i+1}</span>${label}</button>`).join('')}
+      </nav>
+      <article>
+        ${step ? photo(step[1], '', 'train-lesson-img') : ''}
+        <h2 tabindex="-1" data-trn-focus>${quiz ? t('À vous de calculer', 'Your turn') : step[0]}</h2>
+        ${quiz ? `<p class="train-lead">${t('À raison de 80 g par personne, quel poids net de carottes faut-il pour 115 convives ?', 'At 80 g per person, how much trimmed carrot do you need for 115 diners?')}</p>
+          <div class="train-answers">${answers.map((label,i) => `<button type="button" class="btn secondary" data-trn-answer="${i}" aria-pressed="${trn.answer === i}">${label}</button>`).join('')}</div>
+          <p class="train-tip" role="status">${trnFeedback()}</p>`
+        : `<p class="train-lead">${step[2]}</p><p class="train-tip"><strong>${t('Astuce du chef', 'Chef’s tip')}</strong>${step[3]}</p>`}
+        <div class="train-actions">
+          ${trn.stage > 0 ? `<button type="button" class="textlink" data-trn-step="${trn.stage-1}">${icon('ArrowLeft',16)} ${t('Précédent', 'Previous')}</button>` : ''}
+          ${quiz ? `<button type="button" class="textlink" data-trn-recipe>${t('Voir la recette', 'View recipe')}</button>
+            <button type="button" class="btn" data-trn-go="guide">${t('Accéder au guide gratuit', 'Get the free guide')} ${icon('ArrowRight',17)}</button>`
+            : `<button type="button" class="btn" data-trn-step="${trn.stage+1}">${trn.stage === 2 ? t('Passer au quiz', 'Take the quiz') : t('Étape suivante', 'Next step')} ${icon('ArrowRight',17)}</button>`}
+        </div>
+        <p class="train-note">${t('Extrait illustré de démonstration. Les quantités sont données à titre d’exemple.', 'Illustrated demo lesson. Quantities are examples only.')}</p>
+      </article>
+    </div>
+  </div>`;
+}
+
+function trnGuide() {
+  return `<div class="wrap">
+    ${trnBack('home', t('Accueil', 'Home'))}
+    <div class="train-guide">
+      ${photo('veg', '', 'train-cover')}
+      <article>
+        <p class="eyebrow">${t('Mini-guide gratuit', 'Free mini-guide')}</p>
+        <h1>${t('Plus de végétal au menu', 'More plants on the menu')}</h1>
+        <p class="train-lead">${t('Un menu de saison, des repères de pesée et trois gestes à essayer en équipe dès le prochain service.', 'A seasonal menu, a weighing guide and three ideas to try as a team at your next service.')}</p>
+        ${trn.guide ? `<div data-trn-focus tabindex="-1" role="status"><h2>${t('Votre guide est prêt', 'Your guide is ready')}</h2>
+          <div class="train-actions"><button type="button" class="btn" data-trn-go="booklet">${t('Lire et imprimer le guide', 'Read and print the guide')} ${icon('ArrowRight',18)}</button></div>
+          <p>${trn.guide === 'pending' ? t('Newsletter en attente de confirmation. Dans cette simulation, vous pouvez confirmer ici.', 'Newsletter confirmation is pending. In this demo, you can confirm here.') : trn.guide === 'confirmed' ? t('Confirmation simulée. Aucune inscription réelle.', 'Confirmation simulated. No real subscription was created.') : t('Vous avez choisi le guide seul.', 'You chose the guide only.')}</p>
+          ${trn.guide === 'pending' ? `<button type="button" class="textlink" data-trn-confirm>${icon('Mail',17)} ${t('Simuler la confirmation par e-mail', 'Simulate email confirmation')}</button>` : ''}
+          <p class="train-note">${t('Aucun e-mail envoyé. Aucune donnée enregistrée.', 'No email sent. No personal data saved.')}</p>
+          <button type="button" class="textlink" data-trn-reset>${t('Recommencer', 'Start again')}</button></div>`
+        : `<form data-trn-guide>
+          <label>${t('Adresse e-mail fictive', 'Sample email address')}<input type="email" value="equipe@example.org" autocomplete="off" readonly></label>
+          <label class="train-optin"><input type="checkbox" data-trn-consent> ${t('Je souhaite aussi recevoir la newsletter deux fois par mois. Je confirmerai mon inscription par e-mail.', 'I’d also like the newsletter twice a month. I’ll confirm my subscription by email.')}</label>
+          <button class="btn" type="submit">${t('Accéder au guide', 'Get the guide')} ${icon('ArrowRight',18)}</button>
+          <small>${t('Démonstration locale. Aucun e-mail ne sera envoyé. La newsletter est facultative.', 'Local demo. No email will be sent. The newsletter is optional.')}</small>
+        </form>`}
+      </article>
+    </div>
+  </div>`;
+}
+
+function trnBooklet() {
+  return `<div class="wrap train-booklet">
+    <div class="train-book-controls">${trnBack('guide', t('Retour', 'Back'))}<button type="button" class="btn secondary" data-trn-print>${icon('Printer',17)} ${t('Imprimer ou enregistrer en PDF', 'Print or save as PDF')}</button></div>
+    <article>
+      <p class="eyebrow">Le Référentiel Végétal · ${t('Mini-guide de démonstration', 'Sample mini-guide')}</p>
+      <h1>${t('Plus de végétal au menu', 'More plants on the menu')}</h1>
+      ${photo('lentils', '', 'train-banner')}
+      <h2>${t('Un déjeuner d’automne', 'An autumn lunch')}</h2>
+      <p>${t('Velouté de courge, lentilles aux carottes rôties et pomme au four. Pour le premier essai, choisissez un plat que votre équipe connaît déjà et changez une seule garniture.', 'Squash soup, lentils with roast carrots and a baked apple. For your first trial, start with a familiar dish and change just one accompaniment.')}</p>
+      <h2>${t('Trois gestes en cuisine', 'Three things to try in the kitchen')}</h2>
+      <ol class="train-topics"><li>${t('Pesez les carottes après parage. Avec 80 g nets par personne, comptez 8 kg pour 100 convives et 9,2 kg pour 115.', 'Weigh the carrots after trimming. At 80 g per person, allow 8 kg for 100 diners and 9.2 kg for 115.')}</li>
+      <li>${t('Étalez les carottes sur les plaques en une seule couche pour une coloration régulière.', 'Spread carrots out in a single layer on each tray for even browning.')}</li>
+      <li>${t('Après le repas, comparez les quantités préparées, servies et revenues en cuisine. Notez un ajustement à tester au prochain service.', 'After the meal, compare quantities prepared, served and returned. Write down one change to test at the next service.')}</li></ol>
+      <p class="train-note">${t('Exemple pédagogique. Vérifiez les portions, les allergènes et les textures selon les protocoles de votre établissement.', 'Educational example. Check portions, allergens and textures against your institution’s protocols.')}</p>
+    </article>
+  </div>`;
+}
+
+function trainingPage(route) {
+  const views = { training: trnCatalogue, programme: trnProgramme, lesson: trnLesson, guide: trnGuide, booklet: trnBooklet };
+  return `<section class="train-page train-view-${route}">${views[route]()}</section>`;
+}
+
+function bindTraining(route) {
+  const container = document.querySelector('.train-page');
+  if (!container) return;
+  const enquiry = container.querySelector('[data-trn-enquiry]');
+  if (enquiry) {
+    const [site, team] = enquiry.querySelectorAll('select');
+    const participants = enquiry.querySelector('input[type="number"]');
+    const date = enquiry.querySelector('input[type="date"]');
+    const draft = trn.drafts[trn.course];
+    if (draft) {
+      site.selectedIndex = draft.site;
+      team.selectedIndex = draft.team;
+      participants.value = draft.participants;
+      date.value = draft.date;
+    }
+    const reflectDate=()=>{
+      const field=enquiry.querySelector('.trn-date-label');
+      field.textContent=date.value ? date.value.split('-').reverse().join('/') : t('JJ/MM/AAAA','DD/MM/YYYY');
+    };
+    reflectDate();
+    enquiry.addEventListener('input', () => {
+      reflectDate();
+      trn.drafts[trn.course] = {
+        site: site.selectedIndex, team: team.selectedIndex,
+        participants: participants.value, date: date.value
+      };
+    });
+  }
+  const refresh = (selector = '[data-trn-focus]') => {
+    // Repaint this area alone to preserve scroll position and the site navigation.
+    container.outerHTML = trainingPage(route);
+    bindTraining(route);
+    document.querySelector('.train-page ' + selector)?.focus({ preventScroll: true });
+  };
+  container.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.type === 'submit') return;
+    const data = button.dataset;
+    if (data.trnGo) go(data.trnGo);
+    else if ('trnRecipe' in data) openRecipe('lentils');
+    else if ('trnAudience' in data) {
+      trn.audience = Number(data.trnAudience);
+      refresh('[data-trn-audience][aria-pressed="true"]');
+    } else if ('trnCourse' in data) {
+      trn.course = Number(data.trnCourse);
+      trn.enquiry = false;
+      go('programme');
+    } else if ('trnAgain' in data) {
+      trn.enquiry = false;
+      refresh('select');
+    } else if ('trnStart' in data) {
+      Object.assign(trn, { course: 0, stage: 0, answer: null, enquiry: false });
+      go('lesson');
+    } else if ('trnStep' in data) {
+      trn.stage = Number(data.trnStep);
+      refresh();
+      document.querySelector('.train-lesson article')?.scrollIntoView({ block: 'nearest' });
+    } else if ('trnAnswer' in data) {
+      trn.answer = Number(data.trnAnswer);
+      container.querySelectorAll('[data-trn-answer]').forEach(option => option.setAttribute('aria-pressed', String(option === button)));
+      container.querySelector('.train-tip').textContent = trnFeedback();
+    } else if ('trnConfirm' in data) {
+      trn.guide = 'confirmed';
+      refresh();
+    } else if ('trnReset' in data) {
+      trn.guide = '';
+      refresh('[data-trn-consent]');
+    } else if ('trnPrint' in data) window.print();
+  });
+  container.addEventListener('submit', event => {
+    event.preventDefault();
+    if (event.target.matches('[data-trn-guide]')) {
+      trn.guide = event.target.querySelector('[data-trn-consent]').checked ? 'pending' : 'guide';
+    } else if (event.target.matches('[data-trn-enquiry]')) {
+      delete trn.drafts[trn.course];
+      trn.enquiry = true;
+    }
+    else return;
+    refresh();
+    document.querySelector('.train-page [data-trn-focus]')?.scrollIntoView({ block: 'nearest' });
+  });
+}
+
+loadRoute();
+</script>
+</body>
+</html>
